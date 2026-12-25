@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ScamWatch — Recent Scams Threat Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #ef4444;
+      --chart-3: #f59e0b;
+      --chart-4: #10b981;
+      --chart-5: #8b5cf6;
+      --chart-6: #ec4899;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .badge-critical {
+      background: color-mix(in srgb, var(--error) 15%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .badge-high {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .badge-medium {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between pb-4 border-b border-[var(--border)]">
+      <div class="space-y-1 min-w-0">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] shrink-0">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="M12 8v4"/>
+              <path d="M12 16h.01"/>
+            </svg>
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight truncate">ScamWatch Threat Dashboard</h1>
+          <span class="inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+            <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+            Updated Dec 25, 2026
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Verified new fraud schemes reported across India and globally — sourced from Google Trust &amp; Safety, Business Standard, FTC, FBI/IC3, and Prava AI.
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <button id="btn-export" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export CSV
+        </button>
+        <button id="btn-log-scam" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Log New Scam
+        </button>
+        <button id="btn-helpline" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--error)] hover:opacity-85 transition cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Report Fraud
+        </button>
+      </div>
+    </header>
+
+    <!-- KPI Row -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Tracked Threats</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-total" class="text-2xl font-bold tabular-nums">14</span>
+          <span class="text-xs text-[var(--muted-foreground)]">H2 2026</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]"><span id="kpi-dec-count" class="font-medium text-[var(--foreground)]">9</span> flagged in Dec 2026</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Critical Severity</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-critical" class="text-2xl font-bold tabular-nums text-[var(--error)]">6</span>
+          <span class="text-xs text-[var(--muted-foreground)]">active</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]"><span id="kpi-high" class="font-medium text-[var(--warning)]">6</span> high · <span id="kpi-medium" class="font-medium text-[var(--primary)]">2</span> medium</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">India H1 2026 Cyber Loss</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span class="text-2xl font-bold tabular-nums">₹10,179 Cr</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">1.27M+ complaints (Jan–Jun 2026)</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">India UPI Fraud Cases</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span class="text-2xl font-bold tabular-nums">1.94M</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">₹1,701.3 Cr (Apr–Nov 2026)</div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <div class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 min-w-0">
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold">Threats by Category</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click a bar to filter the scam list</p>
+          </div>
+          <button id="btn-clear-cat" type="button" class="hidden text-xs text-[var(--link)] hover:underline cursor-pointer">Clear filter</button>
+        </div>
+        <div id="chart-categories" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 min-w-0 flex flex-col justify-between">
+        <div>
+          <h2 class="text-sm font-semibold">Severity &amp; Vector Share</h2>
+          <p class="text-xs text-[var(--muted-foreground)] mb-3">Distribution of currently filtered threats</p>
+          <div id="chart-severity" class="flex items-center gap-4"></div>
+        </div>
+        <div class="mt-4 pt-3 border-t border-[var(--border)] space-y-2">
+          <div class="text-xs font-medium text-[var(--muted-foreground)]">Top Delivery Channels</div>
+          <div id="vector-chips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Region Pills + Search & Filter Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Region filter">
+          <button type="button" data-region="All" class="region-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All Regions</button>
+          <button type="button" data-region="India" class="region-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">India</button>
+          <button type="button" data-region="Global" class="region-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Global</button>
+          <button type="button" data-region="US" class="region-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">United States</button>
+          <button type="button" data-region="Europe" class="region-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Europe</button>
+          <button type="button" data-region="Bookmarked" class="region-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Saved</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <span id="results-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Showing 14 scams</span>
+          <div class="inline-flex rounded-lg border border-[var(--border)] p-0.5 bg-[var(--background)]">
+            <button id="view-cards" type="button" title="Card view" class="px-2 py-1 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] cursor-pointer">Cards</button>
+            <button id="view-table" type="button" title="Table view" class="px-2 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">Table</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+        <div class="sm:col-span-2 relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="Search scams, tactics, channels (e.g. UPI, deepfake, QR)..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <select id="filter-category" aria-label="Filter by category" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="All">All Categories</option>
+        </select>
+        <select id="filter-severity" aria-label="Filter by severity" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="All">All Severities</option>
+          <option value="Critical">Critical</option>
+          <option value="High">High</option>
+          <option value="Medium">Medium</option>
+        </select>
+        <select id="sort-by" aria-label="Sort scams" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="date-desc">Newest First</option>
+          <option value="severity-desc">Highest Severity</option>
+          <option value="title-asc">Title (A–Z)</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Scams List Container -->
+    <section id="scam-list-container" aria-live="polite"></section>
+
+    <!-- New Defenses & Quick Reporting Strip -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-3">
+        <h2 class="text-sm font-semibold">Latest Built-in Defenses &amp; Official Reporting</h2>
+        <span class="text-xs text-[var(--muted-foreground)]">Cumulative India lien-marking: ₹13,485 Cr frozen across 8.28M complaints</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">India Cyber Helpline</div>
+          <div class="text-[var(--muted-foreground)]">Call <span class="font-mono font-semibold text-[var(--foreground)]">1930</span> immediately and file on <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">cybercrime.gov.in</a>. Early reports enable bank lien freezes.</div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">WhatsApp Scam Alert</div>
+          <div class="text-[var(--muted-foreground)]">Launched Dec 8, 2026 with SEBI. Enable via <span class="font-mono text-[var(--foreground)]">Settings → Account → Scam Alert</span> (on-device check for unknown senders).</div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Account Hardening</div>
+          <div class="text-[var(--muted-foreground)]">Switch to Passkeys, never enter a UPI PIN to receive money, and avoid sideloading APKs from WhatsApp or SMS.</div>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-semibold text-[var(--foreground)]">Global Reporting</div>
+          <div class="text-[var(--muted-foreground)]">US: <a href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">ic3.gov</a> &amp; <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">ReportFraud.ftc.gov</a>. Keep screenshots, TXN IDs &amp; sender numbers.</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- Detail Modal / Sheet -->
+  <div id="detail-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="detail-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div class="relative w-full sm:max-w-2xl max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-xl p-5 space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1.5 min-w-0">
+          <div id="modal-badges" class="flex flex-wrap items-center gap-1.5"></div>
+          <h3 id="modal-title" class="text-lg font-bold leading-snug"></h3>
+          <div id="modal-meta" class="text-xs text-[var(--muted-foreground)]"></div>
+        </div>
+        <button id="modal-close" type="button" aria-label="Close details" class="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-1">Reported Impact / Case</div>
+          <p id="modal-impact" class="text-[var(--foreground)] leading-relaxed"></p>
+        </div>
+
+        <div>
+          <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--muted-foreground)] mb-1.5">How the Scam Works</h4>
+          <p id="modal-how" class="text-[var(--foreground)] leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--error)] mb-2">Red Flags to Watch</h4>
+            <ul id="modal-redflags" class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4"></ul>
+          </div>
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+            <h4 class="text-xs font-semibold uppercase tracking-wide text-[var(--success)] mb-2">How to Protect Yourself</h4>
+            <ul id="modal-protect" class="space-y-1.5 text-xs text-[var(--foreground)] list-disc pl-4"></ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border)]">
+        <button id="modal-bookmark" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-85 cursor-pointer"></button>
+        <div class="flex items-center gap-2">
+          <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">
+            View Source Advisory
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Log New Scam Modal -->
+  <div id="log-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="log-modal-title">
+    <div id="log-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <form id="log-form" class="relative w-full sm:max-w-lg max-h-[90vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-xl p-5 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 id="log-modal-title" class="text-base font-bold">Log a Newly Spotted Scam</h3>
+        <button id="log-close" type="button" aria-label="Close form" class="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-xs text-[var(--muted-foreground)]">Saved locally in your browser so you can track and export your own threat notes.</p>
+      <div class="space-y-2.5 text-xs">
+        <label class="block">
+          <span class="font-medium block mb-1">Scam Title *</span>
+          <input name="title" required placeholder="e.g., Fake Electricity Bill Disconnect SMS" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </label>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block">
+            <span class="font-medium block mb-1">Category</span>
+            <select name="category" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option>UPI &amp; Payment Fraud</option>
+              <option>AI &amp; Deepfake</option>
+              <option>Impersonation</option>
+              <option>Phishing &amp; Spoofing</option>
+              <option>Malicious App / APK</option>
+              <option>Investment &amp; Job Scam</option>
+              <option>Seasonal &amp; Consumer</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium block mb-1">Severity</span>
+            <select name="severity" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option>High</option>
+              <option>Critical</option>
+              <option>Medium</option>
+            </select>
+          </label>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <label class="block">
+            <span class="font-medium block mb-1">Region</span>
+            <select name="region" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option>India</option>
+              <option>Global</option>
+              <option>US</option>
+              <option>Europe</option>
+            </select>
+          </label>
+          <label class="block">
+            <span class="font-medium block mb-1">Vector</span>
+            <select name="vector" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">
+              <option>SMS / WhatsApp</option>
+              <option>Phone / Video Call</option>
+              <option>Web / Search</option>
+              <option>Malicious APK</option>
+              <option>QR Code</option>
+              <option>Email</option>
+            </select>
+          </label>
+        </div>
+        <label class="block">
+          <span class="font-medium block mb-1">How it works *</span>
+          <textarea name="how" required rows="3" placeholder="Briefly describe the lure, tactic, and payment request..." class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></textarea>
+        </label>
+        <label class="block">
+          <span class="font-medium block mb-1">Source / Where spotted</span>
+          <input name="sourceName" placeholder="e.g., Personal SMS report / News link" class="w-full px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]" />
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="log-cancel" type="button" class="px-3 py-1.5 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] cursor-pointer">Cancel</button>
+        <button type="submit" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 cursor-pointer">Add to Dashboard</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Reporting Quick Guide Modal -->
+  <div id="help-modal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-4" role="dialog" aria-modal="true" aria-labelledby="help-modal-title">
+    <div id="help-backdrop" class="absolute inset-0 bg-black/50 backdrop-blur-[1px]"></div>
+    <div class="relative w-full sm:max-w-md rounded-t-2xl sm:rounded-2xl border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] shadow-xl p-5 space-y-3 text-xs">
+      <div class="flex items-center justify-between">
+        <h3 id="help-modal-title" class="text-base font-bold">Report a Cyber Scam Immediately</h3>
+        <button id="help-close" type="button" aria-label="Close" class="p-1.5 rounded-lg border border-[var(--border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <p class="text-[var(--muted-foreground)]">Time is critical — reporting within the first few hours maximizes the chance of freezing funds before they move across mule accounts.</p>
+      <div class="space-y-2">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-sm">India — National Helpline: <span class="font-mono text-[var(--error)]">1930</span></div>
+          <p class="text-[var(--muted-foreground)] mt-1">Also file online at <a href="https://cybercrime.gov.in" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">cybercrime.gov.in</a> and notify your bank immediately to block UPI/cards.</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-sm">United States — FBI IC3 &amp; FTC</div>
+          <p class="text-[var(--muted-foreground)] mt-1">File at <a href="https://www.ic3.gov" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">ic3.gov</a> (cybercrime) or <a href="https://reportfraud.ftc.gov" target="_blank" rel="noopener noreferrer" class="text-[var(--link)] hover:underline">ReportFraud.ftc.gov</a> (consumer scams).</p>
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-sm">Evidence Checklist</div>
+          <ul class="list-disc pl-4 mt-1 space-y-1 text-[var(--muted-foreground)]">
+            <li>Bank / UPI transaction IDs (UTR) and timestamps</li>
+            <li>Sender phone numbers, UPI IDs, and URLs</li>
+            <li>Screenshots of chats, payment prompts, or fake apps</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INITIAL_SCAMS = [
+      {
+        id: "in-upi-autopay-bots",
+        title: "Automated UPI Autopay Mandate Bot Attacks",
+        date: "2026-12-25",
+        region: "India",
+        category: "UPI & Payment Fraud",
+        severity: "Critical",
+        vector: "SMS / WhatsApp",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html",
+        summary: "AI-assisted bots blast unauthorized UPI Autopay mandate requests across hundreds of UPI IDs simultaneously to trigger recurring deductions.",
+        impact: "Payment gateway Cashfree reported a single account attempting to create UPI Autopay mandates using 200+ distinct individuals' UPI IDs. Part of 1.945M UPI fraud cases (₹1,701.29 Cr) between Apr–Nov 2026.",
+        how: "Automated scripts send recurring mandate requests disguised as small verification charges, refunds, or subscription trials. Once a victim accidentally approves with their UPI PIN, repeated debits occur until manually cancelled.",
+        redFlags: [
+          "Unexpected 'Autopay' or mandate approval prompt when expecting to receive money",
+          "Small ₹1–₹2 verification prompts paired with urgent phone instructions",
+          "Unfamiliar merchant names on UPI collect requests"
+        ],
+        protect: [
+          "Remember: receiving money via UPI never requires entering your UPI PIN",
+          "Audit active UPI Autopay mandates inside your UPI app monthly",
+          "Immediately revoke any unrecognized mandate and alert your bank"
+        ]
+      },
+      {
+        id: "in-malicious-apk-lures",
+        title: "Malicious Android APKs Disguised as Traffic Challans & Wedding Invites",
+        date: "2026-12-25",
+        region: "India",
+        category: "Malicious App / APK",
+        severity: "Critical",
+        vector: "Malicious APK",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html",
+        summary: "WhatsApp/SMS lures distribute sideloaded .apk files posing as e-challans, wedding invitations, KYC updates, or government scheme apps.",
+        impact: "Widespread financial drain across India in 2026; enables attackers to intercept SMS OTPs and silently hijack banking credentials.",
+        how: "Victims receive an urgent message with an attachment like 'TrafficChallan.apk' or 'WeddingCard.apk'. Installing the APK grants SMS-reading and accessibility permissions, letting scammers bypass OTP protections and forward banking alerts.",
+        redFlags: [
+          "A wedding invite, PDF, or challan sent as an .apk installer instead of a PDF/link",
+          "Messages pressuring you to install an app to update KYC or claim a benefit",
+          "Phone warns about 'Install from Unknown Sources'"
+        ],
+        protect: [
+          "Never install APK files received via WhatsApp, Telegram, or SMS",
+          "Verify traffic challans only on the official Parivahan website/app",
+          "Keep Google Play Protect enabled on Android devices"
+        ]
+      },
+      {
+        id: "in-fake-loan-emi",
+        title: "Fake Loan Collection Agent EMI Diversion",
+        date: "2026-12-25",
+        region: "India",
+        category: "UPI & Payment Fraud",
+        severity: "High",
+        vector: "Phone / Video Call",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html",
+        summary: "Fraudsters posing as loan recovery agents collect advance EMIs into personal UPI IDs or cash, claiming they will deposit them with the lender.",
+        impact: "Borrowers lose the transferred amount while still facing overdue penalties and credit-score damage on their actual loan account.",
+        how: "Scammers contact borrowers with basic loan details (often leaked) and offer a 'discounted settlement' or warn of immediate penalty unless the EMI is sent right away to a personal UPI handle or QR code.",
+        redFlags: [
+          "Requests to pay loan EMIs to an individual's personal UPI ID or in cash",
+          "Promises of large instant waiver/discount if paid within minutes",
+          "No payment link originating from the lender's verified app"
+        ],
+        protect: [
+          "Pay EMIs exclusively through the lender's official app, website, or authorized NACH mandate",
+          "Verify any agent call by dialing the lender's official customer care number"
+        ]
+      },
+      {
+        id: "ftc-scammy-passport",
+        title: "Copycat Passport Renewal & Expediting Websites",
+        date: "2026-12-22",
+        region: "US",
+        category: "Seasonal & Consumer",
+        severity: "High",
+        vector: "Web / Search",
+        sourceName: "FTC Consumer Advice",
+        sourceUrl: "https://consumer.ftc.gov/consumer-alerts/2026/12/take-pass-scammy-passport-websites",
+        summary: "Lookalike commercial websites mimic official government passport portals to harvest PII and charge inflated junk fees for free forms.",
+        impact: "FTC issued a consumer alert on Dec 22, 2026 warning holiday travelers of unnecessary fees and identity-theft exposure.",
+        how: "Paid search ads and SEO-boosted lookalike domains rank near the top for passport renewal queries. Users enter SSN, DOB, and card data and pay steep 'processing fees'—while still having to submit their actual government application.",
+        redFlags: [
+          "Website domain does not end in .gov (e.g., .org or .com claiming official status)",
+          "Extra service charges on top of standard government passport fees",
+          "High-pressure pop-ups claiming slots are running out"
+        ],
+        protect: [
+          "Always verify you are on travel.state.gov (or your country's official portal)",
+          "Skip sponsored search ads when navigating to government services"
+        ]
+      },
+      {
+        id: "us-eu-deepfake-ceo",
+        title: "AI Deepfake CEO & Lawyer Wire Fraud",
+        date: "2026-12-18",
+        region: "Global",
+        category: "AI & Deepfake",
+        severity: "Critical",
+        vector: "Phone / Video Call",
+        sourceName: "Prava AI Research",
+        sourceUrl: "https://prava.dev/blog/ai-phishing-deepfake-fraud",
+        summary: "Multi-stage executive impersonation combining WhatsApp messages with AI voice-cloned CEOs and fake law-firm partners to authorize urgent wires.",
+        impact: "Major 2026 cases include a $129M US federal indictment (Nov 2026) and an estimated €95M loss at Intesa Sanpaolo's Fideuram unit (revealed Sep 2026).",
+        how: "Attackers initiate contact via spoofed WhatsApp/email as the CEO requesting help with a confidential acquisition. A follow-up call from an AI-cloned voice posing as a senior partner at a known law firm validates the transfer.",
+        redFlags: [
+          "Strict secrecy instructions ('do not tell anyone in finance')",
+          "Urgent international wire request arriving outside normal ERP approval channels",
+          "Requests to switch from corporate email to WhatsApp or Signal"
+        ],
+        protect: [
+          "Enforce dual-control out-of-band verification for all large transfers",
+          "Treat voice and brief video calls as non-authoritative proof of identity",
+          "Call back using a pre-saved directory number, never the caller's number"
+        ]
+      },
+      {
+        id: "ftc-holiday-wfh",
+        title: "Holiday Work-From-Home & Task Scams",
+        date: "2026-12-14",
+        region: "US",
+        category: "Investment & Job Scam",
+        severity: "High",
+        vector: "SMS / WhatsApp",
+        sourceName: "FTC Consumer Advice",
+        sourceUrl: "https://consumer.ftc.gov/consumer-alerts",
+        summary: "Fake remote job offers promise easy holiday cash for simple tasks (liking videos, reviewing products) before demanding upfront 'unlock' deposits.",
+        impact: "Highlighted in FTC's Dec 14, 2026 alert as a top seasonal trap targeting job seekers and students.",
+        how: "Victims are recruited via unsolicited texts or WhatsApp, given a few small payouts to build trust, and then shown 'negative balances' in a fake dashboard that require depositing crypto or cash to withdraw earnings.",
+        redFlags: [
+          "Guaranteed high daily pay for minimal effort with no interview",
+          "Requirement to deposit money, buy gift cards, or send crypto to 'unlock' earnings",
+          "Unsolicited recruiter messages via SMS or WhatsApp"
+        ],
+        protect: [
+          "Legitimate employers never ask you to pay money to get paid",
+          "Ignore unsolicited job offers promising unrealistic flexibility and pay"
+        ]
+      },
+      {
+        id: "google-qr-business-spoof",
+        title: "Business Sender Spoofing with Malicious QR Codes",
+        date: "2026-12-10",
+        region: "Global",
+        category: "Phishing & Spoofing",
+        severity: "Critical",
+        vector: "QR Code",
+        sourceName: "Google Trust & Safety",
+        sourceUrl: "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        summary: "Scammers forge paperwork to create fake business profiles on messaging apps, sending urgent 'bank credit' or unpaid toll texts with malicious QR codes.",
+        impact: "Google flagged this as trend #1 in its Dec 10, 2026 advisory; related takedowns against the 'Outsider' network cut messaging scam exposure by over 40%.",
+        how: "Scanning the QR code or tapping the link downloads hidden software that logs keystrokes in real time. Attackers watching live display fake bank pop-ups or verification prompts to steal logins and OTPs.",
+        redFlags: [
+          "Unexpected 'bank credit' or unpaid toll fee message with a QR code",
+          "Pressure to scan a QR code to 'secure' or 'verify' an account",
+          "Newly created or unverified business messaging profile"
+        ],
+        protect: [
+          "Never scan unexpected QR codes sent in SMS or chat messages",
+          "Upgrade key accounts to Passkeys (phishing-resistant)",
+          "Enable Safer Links / Scam Detection in Google Messages"
+        ]
+      },
+      {
+        id: "google-ai-romance-deepfake",
+        title: "AI-Copiloted Romance Grooming & Live Video Deepfakes",
+        date: "2026-12-10",
+        region: "Global",
+        category: "AI & Deepfake",
+        severity: "Critical",
+        vector: "Phone / Video Call",
+        sourceName: "Google Trust & Safety",
+        sourceUrl: "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        summary: "Organized scam rings paste victim profiles into shared AI models to automate weeks of grooming—and use real-time face-swapping on live video calls.",
+        impact: "Observed across Southeast Asia and West Africa fraud networks in H2 2026; dramatically increases the scale and realism of pig-butchering scams.",
+        how: "When a target becomes skeptical and asks for video proof, operators step onto a brief live video call using real-time face-swapping and voice cloning to impersonate a stolen persona, then steer victims into fake crypto/investment apps.",
+        redFlags: [
+          "Quick emotional intimacy followed by moving the chat to an encrypted app",
+          "Brief, blurry, or scripted video calls followed by investment pitches",
+          "Requests to share your screen or transfer funds to a trading platform"
+        ],
+        protect: [
+          "Do not treat a short live video call as definitive proof of identity",
+          "Never send funds to someone you have only met online",
+          "Enable Android Fake Call Detection & in-call screen-share warnings"
+        ]
+      },
+      {
+        id: "google-fake-support-pdf",
+        title: "Fake Customer Support Numbers in Hijacked PDFs & Forums",
+        date: "2026-12-10",
+        region: "Global",
+        category: "Phishing & Spoofing",
+        severity: "High",
+        vector: "Web / Search",
+        sourceName: "Google Trust & Safety",
+        sourceUrl: "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        summary: "Fraud rings upload hidden PDF brochures with fake airline and bank helpline numbers onto compromised .edu and municipal web directories.",
+        impact: "Google disrupted widespread SEO poisoning campaigns targeting stressed travelers and locked-out banking customers during peak holiday seasons.",
+        how: "When victims search for emergency customer support (flight cancellation, frozen bank card), they click trusted-looking PDFs hosted on hijacked third-party domains and call a scam center posing as official support.",
+        redFlags: [
+          "Helpline numbers posted inside random forum comments or third-party PDFs",
+          "Support agent asks you to install remote-access software or buy gift cards",
+          "Requests for one-time verification codes over the phone"
+        ],
+        protect: [
+          "Navigate directly to the company's official website or mobile app for support",
+          "Use Google Lens / Circle to Search to double-check suspicious numbers"
+        ]
+      },
+      {
+        id: "google-ghost-tap-relay",
+        title: "Contactless Payment Relays ('Ghost Tapping')",
+        date: "2026-12-10",
+        region: "Global",
+        category: "UPI & Payment Fraud",
+        severity: "High",
+        vector: "SMS / WhatsApp",
+        sourceName: "Google Trust & Safety",
+        sourceUrl: "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        summary: "Phished credit card details and bank OTPs let scammers enroll a victim's card onto relay phones for real-time contactless tap-to-pay theft.",
+        impact: "Allows physical accomplices in stores across different cities to spend directly from the victim's card within minutes of OTP theft.",
+        how: "Fake postal or toll road pages capture card numbers plus the bank's tokenization OTP. Scammers add the card to a digital wallet on their device and use relay apps across modified phones to tap and drain funds in stores.",
+        redFlags: [
+          "Small unpaid toll or package redelivery SMS asking for card details + OTP",
+          "OTP message explicitly mentioning 'adding card to digital wallet' when you didn't"
+        ],
+        protect: [
+          "Read the exact purpose in every OTP SMS before entering it",
+          "Never enter OTPs on links clicked from unexpected texts or emails",
+          "Set low contactless/international spending limits on your card"
+        ]
+      },
+      {
+        id: "google-seasonal-copycat",
+        title: "AI-Generated Holiday Copycat Shops & Tax Prep Traps",
+        date: "2026-12-10",
+        region: "Global",
+        category: "Seasonal & Consumer",
+        severity: "Medium",
+        vector: "Web / Search",
+        sourceName: "Google Trust & Safety",
+        sourceUrl: "https://blog.google/innovation-and-ai/technology/safety-security/fraud-scams-advisory-december-2026/",
+        summary: "AI lets scammers spin up convincing clone storefronts for popular gifts, fake charity appeals, and tax-agency phishing portals in minutes.",
+        impact: "Drives peak year-end consumer losses and tax-refund identity theft heading into Q1 2027.",
+        how: "Cloned retail sites advertise deep discounts via social ads and search. Others pose as year-end charities or payroll/tax portals asking for login credentials or tax IDs to release refunds.",
+        redFlags: [
+          "Unbelievable 70–90% discounts on trending electronics or holiday gifts",
+          "Newly registered domain with minor typos or generic contact email",
+          "Unsolicited tax/payroll emails asking for sensitive tax documents"
+        ],
+        protect: [
+          "Type retailer and tax-agency URLs directly into your browser",
+          "Verify charities via trusted evaluators before donating",
+          "Turn on Enhanced Safe Browsing in Chrome"
+        ]
+      },
+      {
+        id: "in-digital-arrest",
+        title: "'Digital Arrest' Fake Police / ATS Extortion Calls",
+        date: "2026-11-28",
+        region: "India",
+        category: "Impersonation",
+        severity: "Critical",
+        vector: "Phone / Video Call",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html",
+        summary: "Callers impersonate police, ATS, CBI, or courts on video calls—accusing victims of crime and demanding RTGS 'verification' transfers.",
+        impact: "High-value losses reported in late 2026: ₹2.10 Cr (Pune, Nov 2026), ₹1.31 Cr (Karnataka farmer), and ₹95L (retired police officer; ₹57L frozen).",
+        how: "Scammers isolate victims on prolonged video calls wearing fake uniforms, present forged warrants, claim bank accounts are linked to money laundering or terror cases, and pressure victims to transfer savings into 'safe verification accounts.'",
+        redFlags: [
+          "Any threat of 'digital arrest' or demand to stay on camera continuously",
+          "Police or court demanding money transfer to 'clear your name'",
+          "Secrecy orders warning not to contact family or local police"
+        ],
+        protect: [
+          "Indian law enforcement never conducts arrests or collects verification funds over video calls",
+          "Hang up immediately and verify with your local police station or call 1930"
+        ]
+      },
+      {
+        id: "eu-investment-deepfake",
+        title: "Deepfake Celebrity & Fake Trading App Groups",
+        date: "2026-11-15",
+        region: "India",
+        category: "Investment & Job Scam",
+        severity: "High",
+        vector: "SMS / WhatsApp",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html",
+        summary: "Social ads with deepfake celebrity endorsements funnel investors into WhatsApp/Telegram groups and bogus trading apps showing fake profits.",
+        impact: "Investment fraud accounted for ~76% of NCRP money lost in 2025 (~₹17,100 Cr) and remained India's costliest fraud vector through 2026.",
+        how: "Victims are allowed small initial withdrawals to build trust. When they attempt larger withdrawals, scammers demand extra 'taxes' or 'processing fees' before vanishing.",
+        redFlags: [
+          "Guaranteed or unusually high returns pitched in WhatsApp/Telegram groups",
+          "Side-loaded or unlisted trading apps displaying rapid fabricated gains",
+          "Demands for upfront 'tax' or 'commission' fees to unlock withdrawals"
+        ],
+        protect: [
+          "Check broker/advisor registration directly on SEBI's official website",
+          "Enable WhatsApp's new on-device Scam Alert feature (launched with SEBI)"
+        ]
+      },
+      {
+        id: "us-fbi-ic3-impersonation",
+        title: "Recovery Fraud: Scammers Impersonating FBI IC3",
+        date: "2026-07-20",
+        region: "US",
+        category: "Impersonation",
+        severity: "Medium",
+        vector: "Email",
+        sourceName: "FBI IC3 (PSA I-072026)",
+        sourceUrl: "https://www.ic3.gov/PSA/2026/PSA260720",
+        summary: "Second-wave scammers pose as FBI IC3 investigators or affiliated recovery agents offering to retrieve previously stolen funds for a fee.",
+        impact: "Re-victimizes individuals who have already lost money to crypto, investment, or wire scams; prompted official FBI/IC3 warning.",
+        how: "Using social media or email, impostors claim they have tracked down the victim's stolen funds and need a retainer fee, tax payment, or crypto wallet access to release the recovered money.",
+        redFlags: [
+          "Anyone contacting you via social media claiming to be an IC3 agent",
+          "IC3 'partners' or private firms demanding fees to recover stolen crypto",
+          "Requests to share seed phrases or pay 'release taxes'"
+        ],
+        protect: [
+          "The FBI IC3 never works with non-governmental recovery services",
+          "Only file reports directly at ic3.gov — never pay third parties promising guaranteed recovery"
+        ]
+      }
+    ];
+
+    const STORAGE_KEY_CUSTOM = "scamwatch_custom_scams_v1";
+    const STORAGE_KEY_SAVED = "scamwatch_saved_ids_v1";
+
+    function loadStorage(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
+    function saveStorage(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    let customScams = loadStorage(STORAGE_KEY_CUSTOM, []);
+    let savedIds = new Set(loadStorage(STORAGE_KEY_SAVED, []));
+
+    let state = {
+      region: "All",
+      category: "All",
+      severity: "All",
+      vector: "All",
+      search: "",
+      sort: "date-desc",
+      view: "cards"
+    };
+
+    const SEVERITY_RANK = { Critical: 3, High: 2, Medium: 1 };
+    const CHART_COLORS = [
+      "var(--chart-1)",
+      "var(--chart-2)",
+      "var(--chart-3)",
+      "var(--chart-4)",
+      "var(--chart-5)",
+      "var(--chart-6)"
+    ];
+
+    function getAllScams() {
+      return [...customScams, ...INITIAL_SCAMS];
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getFilteredScams() {
+      const q = state.search.trim().toLowerCase();
+      let list = getAllScams().filter(s => {
+        if (state.region === "Bookmarked") {
+          if (!savedIds.has(s.id)) return false;
+        } else if (state.region !== "All" && s.region !== state.region) {
+          return false;
+        }
+        if (state.category !== "All" && s.category !== state.category) return false;
+        if (state.severity !== "All" && s.severity !== state.severity) return false;
+        if (state.vector !== "All" && s.vector !== state.vector) return false;
+        if (q) {
+          const hay = [s.title, s.summary, s.category, s.region, s.vector, s.sourceName, s.how, s.impact].join(" ").toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "severity-desc") {
+          return (SEVERITY_RANK[b.severity] - SEVERITY_RANK[a.severity]) || b.date.localeCompare(a.date);
+        }
+        if (state.sort === "title-asc") {
+          return a.title.localeCompare(b.title);
+        }
+        return b.date.localeCompare(a.date);
+      });
+      return list;
+    }
+
+    function badgeClass(sev) {
+      if (sev === "Critical") return "badge-critical";
+      if (sev === "High") return "badge-high";
+      return "badge-medium";
+    }
+
+    function populateCategoryOptions() {
+      const sel = document.getElementById("filter-category");
+      const cats = [...new Set(getAllScams().map(s => s.category))].sort();
+      const prev = sel.value;
+      sel.innerHTML = `<option value="All">All Categories</option>` +
+        cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+      if (cats.includes(prev)) sel.value = prev;
+    }
+
+    function renderKPIs() {
+      const all = getAllScams();
+      document.getElementById("kpi-total").textContent = all.length;
+      document.getElementById("kpi-dec-count").textContent = all.filter(s => s.date.startsWith("2026-12")).length;
+      document.getElementById("kpi-critical").textContent = all.filter(s => s.severity === "Critical").length;
+      document.getElementById("kpi-high").textContent = all.filter(s => s.severity === "High").length;
+      document.getElementById("kpi-medium").textContent = all.filter(s => s.severity === "Medium").length;
+    }
+
+    function renderCategoryChart(allScams) {
+      const counts = {};
+      allScams.forEach(s => { counts[s.category] = (counts[s.category] || 0) + 1; });
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const maxVal = Math.max(1, ...entries.map(e => e[1]));
+
+      const container = document.getElementById("chart-categories");
+      const clearBtn = document.getElementById("btn-clear-cat");
+      clearBtn.classList.toggle("hidden", state.category === "All");
+
+      const html = entries.map(([cat, count], idx) => {
+        const pct = Math.round((count / maxVal) * 100);
+        const isActive = state.category === cat;
+        const opacity = (state.category !== "All" && !isActive) ? "opacity-45" : "opacity-100";
+        const color = CHART_COLORS[idx % CHART_COLORS.length];
+        return `
+          <button type="button" data-cat-bar="${escapeHtml(cat)}" class="w-full text-left group py-1.5 ${opacity} hover:opacity-100 transition cursor-pointer">
+            <div class="flex items-center justify-between text-xs mb-1 gap-2">
+              <span class="font-medium truncate ${isActive ? "text-[var(--primary)]" : "text-[var(--foreground)]"}">${escapeHtml(cat)}</span>
+              <span class="font-mono tabular-nums text-[var(--muted-foreground)] shrink-0">${count}</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-[var(--background)] overflow-hidden border border-[var(--border)]">
+              <div class="h-full rounded-full transition-all duration-300" style="width:${pct}%; background:${color};"></div>
+            </div>
+          </button>
+        `;
+      }).join("");
+
+      container.innerHTML = `<div class="space-y-1">${html}</div>`;
+      container.querySelectorAll("[data-cat-bar]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const cat = btn.getAttribute("data-cat-bar");
+          state.category = (state.category === cat) ? "All" : cat;
+          document.getElementById("filter-category").value = state.category;
+          render();
+        });
+      });
+    }
+
+    function renderSeverityAndVectors(filtered) {
+      const counts = { Critical: 0, High: 0, Medium: 0 };
+      const vectorCounts = {};
+      filtered.forEach(s => {
+        counts[s.severity] = (counts[s.severity] || 0) + 1;
+        vectorCounts[s.vector] = (vectorCounts[s.vector] || 0) + 1;
+      });
+      const total = filtered.length || 1;
+      const r = 34;
+      const c = 2 * Math.PI * r;
+      const segCrit = (counts.Critical / total) * c;
+      const segHigh = (counts.High / total) * c;
+      const segMed = (counts.Medium / total) * c;
+
+      const sevContainer = document.getElementById("chart-severity");
+      sevContainer.innerHTML = `
+        <svg width="88" height="88" viewBox="0 0 88 88" class="shrink-0" aria-label="Severity breakdown chart">
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--border)" stroke-width="12"/>
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--error)" stroke-width="12"
+            stroke-dasharray="${segCrit} ${c}" stroke-dashoffset="0" transform="rotate(-90 44 44)"/>
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--warning)" stroke-width="12"
+            stroke-dasharray="${segHigh} ${c}" stroke-dashoffset="${-segCrit}" transform="rotate(-90 44 44)"/>
+          <circle cx="44" cy="44" r="${r}" fill="none" stroke="var(--primary)" stroke-width="12"
+            stroke-dasharray="${segMed} ${c}" stroke-dashoffset="${-(segCrit + segHigh)}" transform="rotate(-90 44 44)"/>
+          <text x="44" y="42" text-anchor="middle" fill="var(--foreground)" font-size="16" font-weight="700">${filtered.length}</text>
+          <text x="44" y="56" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">shown</text>
+        </svg>
+        <div class="space-y-1.5 text-xs flex-1 min-w-0">
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--error)]"></span>Critical</span>
+            <span class="font-mono tabular-nums font-medium">${counts.Critical}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--warning)]"></span>High</span>
+            <span class="font-mono tabular-nums font-medium">${counts.High}</span>
+          </div>
+          <div class="flex items-center justify-between gap-2">
+            <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-[var(--primary)]"></span>Medium</span>
+            <span class="font-mono tabular-nums font-medium">${counts.Medium}</span>
+          </div>
+        </div>
+      `;
+
+      const vecContainer = document.getElementById("vector-chips");
+      const allVecs = Object.entries(vectorCounts).sort((a, b) => b[1] - a[1]);
+      if (state.vector !== "All" && !vectorCounts[state.vector]) {
+        allVecs.unshift([state.vector, 0]);
+      }
+      vecContainer.innerHTML = allVecs.map(([vec, cnt]) => {
+        const active = state.vector === vec;
+        return `<button type="button" data-vec="${escapeHtml(vec)}" class="px-2 py-0.5 rounded-full text-xs border transition cursor-pointer ${active ? "pill-active" : "border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:opacity-80"}">${escapeHtml(vec)} <span class="opacity-70 tabular-nums">${cnt}</span></button>`;
+      }).join("");
+
+      vecContainer.querySelectorAll("[data-vec]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const vec = btn.getAttribute("data-vec");
+          state.vector = (state.vector === vec) ? "All" : vec;
+          render();
+        });
+      });
+    }
+
+    function renderScamList(filtered) {
+      const container = document.getElementById("scam-list-container");
+      document.getElementById("results-count").textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "scam" : "scams"}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-2">
+            <div class="text-sm font-semibold">No matching scams found</div>
+            <p class="text-xs text-[var(--muted-foreground)]">Try clearing your search or switching filters.</p>
+            <button id="btn-reset-filters" type="button" class="mt-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Reset Filters</button>
+          </div>
+        `;
+        document.getElementById("btn-reset-filters")?.addEventListener("click", () => {
+          state = { ...state, region: "All", category: "All", severity: "All", vector: "All", search: "" };
+          document.getElementById("search-input").value = "";
+          document.getElementById("filter-category").value = "All";
+          document.getElementById("filter-severity").value = "All";
+          updateRegionPills();
+          render();
+        });
+        return;
+      }
+
+      if (state.view === "cards") {
+        container.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">` +
+          filtered.map(s => {
+            const isSaved = savedIds.has(s.id);
+            return `
+              <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+                <div class="space-y-2">
+                  <div class="flex items-start justify-between gap-2">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeClass(s.severity)}">${escapeHtml(s.severity)}</span>
+                      <span class="px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${escapeHtml(s.region)}</span>
+                      ${s.isCustom ? `<span class="px-2 py-0.5 rounded-full text-xs border border-[var(--border)] text-[var(--link)]">Custom</span>` : ""}
+                    </div>
+                    <button type="button" data-save-id="${escapeHtml(s.id)}" title="${isSaved ? "Remove bookmark" : "Save threat"}" class="p-1 rounded-md text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer shrink-0">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="${isSaved ? "var(--primary)" : "none"}" stroke="${isSaved ? "var(--primary)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </button>
+                  </div>
+
+                  <h3 class="text-sm font-bold leading-snug text-[var(--foreground)]">${escapeHtml(s.title)}</h3>
+                  <p class="text-xs text-[var(--muted-foreground)] leading-relaxed line-clamp-2">${escapeHtml(s.summary)}</p>
+                </div>
+
+                <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="font-medium text-[var(--foreground)] truncate">${escapeHtml(s.category)}</div>
+                    <div class="text-[var(--muted-foreground)] truncate">${formatDate(s.date)} · ${escapeHtml(s.vector)}</div>
+                  </div>
+                  <button type="button" data-open-id="${escapeHtml(s.id)}" class="shrink-0 px-2.5 py-1.5 rounded-lg font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] hover:border-[var(--primary)] transition cursor-pointer">
+                    Details
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("") +
+        `</div>`;
+      } else {
+        container.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] overflow-hidden">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                  <tr class="border-b border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Date</th>
+                    <th class="py-2.5 px-3 font-semibold">Scam</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Severity</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Category</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Region</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap">Vector</th>
+                    <th class="py-2.5 px-3 font-semibold whitespace-nowrap text-right">Action</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-[var(--border)]">
+                  ${filtered.map(s => `
+                    <tr class="hover:bg-[var(--background)] transition">
+                      <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)] tabular-nums">${formatDate(s.date)}</td>
+                      <td class="py-2.5 px-3 min-w-[220px]">
+                        <div class="font-semibold text-[var(--foreground)]">${escapeHtml(s.title)}</div>
+                        <div class="text-[var(--muted-foreground)] line-clamp-2 mt-0.5">${escapeHtml(s.summary)}</div>
+                      </td>
+                      <td class="py-2.5 px-3 whitespace-nowrap"><span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeClass(s.severity)}">${escapeHtml(s.severity)}</span></td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(s.category)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap">${escapeHtml(s.region)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-[var(--muted-foreground)]">${escapeHtml(s.vector)}</td>
+                      <td class="py-2.5 px-3 whitespace-nowrap text-right">
+                        <button type="button" data-open-id="${escapeHtml(s.id)}" class="px-2.5 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-medium hover:bg-[var(--primary)] hover:text-[var(--primary-foreground)] transition cursor-pointer">View</button>
+                      </td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        `;
+      }
+
+      container.querySelectorAll("[data-open-id]").forEach(btn => {
+        btn.addEventListener("click", () => openDetailModal(btn.getAttribute("data-open-id")));
+      });
+      container.querySelectorAll("[data-save-id]").forEach(btn => {
+        btn.addEventListener("click", () => toggleBookmark(btn.getAttribute("data-save-id")));
+      });
+    }
+
+    function toggleBookmark(id) {
+      if (savedIds.has(id)) savedIds.delete(id);
+      else savedIds.add(id);
+      saveStorage(STORAGE_KEY_SAVED, [...savedIds]);
+      render();
+      if (activeModalId === id) updateModalBookmarkBtn(id);
+    }
+
+    let activeModalId = null;
+    function updateModalBookmarkBtn(id) {
+      const btn = document.getElementById("modal-bookmark");
+      const isSaved = savedIds.has(id);
+      btn.innerHTML = `<svg width="14" height="14" viewBox="0 0 24 24" fill="${isSaved ? "var(--primary)" : "none"}" stroke="${isSaved ? "var(--primary)" : "currentColor"}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg> ${isSaved ? "Saved" : "Save Threat"}`;
+    }
+
+    function openDetailModal(id) {
+      const scam = getAllScams().find(s => s.id === id);
+      if (!scam) return;
+      activeModalId = id;
+      document.getElementById("modal-badges").innerHTML = `
+        <span class="px-2 py-0.5 rounded-full text-xs font-semibold ${badgeClass(scam.severity)}">${escapeHtml(scam.severity)}</span>
+        <span class="px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--background)]">${escapeHtml(scam.region)}</span>
+        <span class="px-2 py-0.5 rounded-full text-xs border border-[var(--border)] bg-[var(--background)]">${escapeHtml(scam.category)}</span>
+      `;
+      document.getElementById("modal-title").textContent = scam.title;
+      document.getElementById("modal-meta").textContent = `Reported ${formatDate(scam.date)} · Channel: ${scam.vector} · Source: ${scam.sourceName}`;
+      document.getElementById("modal-impact").textContent = scam.impact || "Logged by user — verify details and share with local cybercrime authorities if active.";
+      document.getElementById("modal-how").textContent = scam.how;
+
+      const rfList = document.getElementById("modal-redflags");
+      rfList.innerHTML = (scam.redFlags || ["Unusual urgency or secrecy requests", "Payment or credentials requested outside official apps"]).map(r => `<li>${escapeHtml(r)}</li>`).join("");
+
+      const prList = document.getElementById("modal-protect");
+      prList.innerHTML = (scam.protect || ["Verify independently via official website/app", "Never share OTPs, PINs, or remote screen access"]).map(p => `<li>${escapeHtml(p)}</li>`).join("");
+
+      const link = document.getElementById("modal-source-link");
+      if (scam.sourceUrl) {
+        link.href = scam.sourceUrl;
+        link.classList.remove("hidden");
+      } else {
+        link.classList.add("hidden");
+      }
+
+      updateModalBookmarkBtn(id);
+      const modal = document.getElementById("detail-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeModal(id) {
+      const m = document.getElementById(id);
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+      if (id === "detail-modal") activeModalId = null;
+    }
+
+    function updateRegionPills() {
+      document.querySelectorAll(".region-pill").forEach(btn => {
+        const isAct = btn.getAttribute("data-region") === state.region;
+        btn.classList.toggle("pill-active", isAct);
+        btn.classList.toggle("bg-transparent", !isAct);
+      });
+    }
+
+    function exportCSV() {
+      const rows = getFilteredScams();
+      const headers = ["Date", "Title", "Severity", "Category", "Region", "Vector", "Summary", "Source", "URL"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => [r.date, r.title, r.severity, r.category, r.region, r.vector, r.summary, r.sourceName, r.sourceUrl || ""]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `scamwatch-threats-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function render() {
+      const all = getAllScams();
+      const filtered = getFilteredScams();
+      renderKPIs();
+      renderCategoryChart(all);
+      renderSeverityAndVectors(filtered);
+      renderScamList(filtered);
+    }
+
+    // Wire events
+    document.querySelectorAll(".region-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.region = btn.getAttribute("data-region");
+        updateRegionPills();
+        render();
+      });
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+    document.getElementById("filter-category").addEventListener("change", e => {
+      state.category = e.target.value;
+      render();
+    });
+    document.getElementById("filter-severity").addEventListener("change", e => {
+      state.severity = e.target.value;
+      render();
+    });
+    document.getElementById("sort-by").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
+    document.getElementById("btn-clear-cat").addEventListener("click", () => {
+      state.category = "All";
+      document.getElementById("filter-category").value = "All";
+      render();
+    });
+
+    document.getElementById("view-cards").addEventListener("click", () => {
+      state.view = "cards";
+      document.getElementById("view-cards").className = "px-2 py-1 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] cursor-pointer";
+      document.getElementById("view-table").className = "px-2 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      render();
+    });
+    document.getElementById("view-table").addEventListener("click", () => {
+      state.view = "table";
+      document.getElementById("view-table").className = "px-2 py-1 rounded-md text-xs font-medium bg-[var(--card)] text-[var(--foreground)] cursor-pointer";
+      document.getElementById("view-cards").className = "px-2 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer";
+      render();
+    });
+
+    document.getElementById("modal-close").addEventListener("click", () => closeModal("detail-modal"));
+    document.getElementById("detail-backdrop").addEventListener("click", () => closeModal("detail-modal"));
+    document.getElementById("modal-bookmark").addEventListener("click", () => {
+      if (activeModalId) toggleBookmark(activeModalId);
+    });
+
+    document.getElementById("btn-log-scam").addEventListener("click", () => {
+      const m = document.getElementById("log-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+    document.getElementById("log-close").addEventListener("click", () => closeModal("log-modal"));
+    document.getElementById("log-cancel").addEventListener("click", () => closeModal("log-modal"));
+    document.getElementById("log-backdrop").addEventListener("click", () => closeModal("log-modal"));
+    document.getElementById("log-form").addEventListener("submit", e => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const how = String(fd.get("how") || "").trim();
+      const newScam = {
+        id: "custom-" + Date.now(),
+        title: String(fd.get("title") || "").trim(),
+        date: new Date().toISOString().slice(0, 10),
+        region: String(fd.get("region") || "India"),
+        category: String(fd.get("category") || "Phishing & Spoofing"),
+        severity: String(fd.get("severity") || "High"),
+        vector: String(fd.get("vector") || "SMS / WhatsApp"),
+        sourceName: String(fd.get("sourceName") || "User Report").trim() || "User Report",
+        sourceUrl: "",
+        summary: how.length > 130 ? how.slice(0, 127) + "..." : how,
+        impact: "User-logged threat entry stored locally in this browser.",
+        how,
+        isCustom: true
+      };
+      customScams.unshift(newScam);
+      saveStorage(STORAGE_KEY_CUSTOM, customScams);
+      populateCategoryOptions();
+      e.target.reset();
+      closeModal("log-modal");
+      render();
+    });
+
+    document.getElementById("btn-helpline").addEventListener("click", () => {
+      const m = document.getElementById("help-modal");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    });
+    document.getElementById("help-close").addEventListener("click", () => closeModal("help-modal"));
+    document.getElementById("help-backdrop").addEventListener("click", () => closeModal("help-modal"));
+    document.getElementById("btn-export").addEventListener("click", exportCSV);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") {
+        closeModal("detail-modal");
+        closeModal("log-modal");
+        closeModal("help-modal");
+      }
+    });
+
+    // Init
+    populateCategoryOptions();
+    render();
+  </script>
+</body>
+</html>
