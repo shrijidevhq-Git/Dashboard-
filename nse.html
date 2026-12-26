@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NSE Stocks News &amp; Impact — Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .imp-pos {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 35%, transparent);
+    }
+    .imp-neg {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 32%, transparent);
+    }
+    .imp-mix {
+      background: color-mix(in srgb, var(--warning) 16%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Multi-Page Navigation -->
+    <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="index.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          ScamWatch
+        </a>
+        <a href="nearby.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Nearby (100 km)
+        </a>
+        <a href="metals.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Gold &amp; Silver
+        </a>
+        <a href="braj.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Mathura–Vrindavan
+        </a>
+        <a href="nse.html" aria-current="page" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+          NSE Stocks
+        </a>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--warning)]"></span>
+        Last Close: Dec 24
+      </span>
+    </nav>
+
+    <!-- Header -->
+    <header class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-1">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">NSE Stocks News &amp; Market Impact</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Key National Stock Exchange updates, sector movers, macro triggers, and their expected impact on Indian equities.
+        </p>
+      </div>
+      <span class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Trading resumes Mon, Dec 28, 2026</span>
+    </header>
+
+    <!-- Index Snapshot KPIs -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)]">NIFTY 50</div>
+        <div class="mt-1 text-2xl font-bold tabular-nums">25,280.40</div>
+        <div class="mt-1 text-xs font-mono font-medium text-[var(--error)] tabular-nums">-245.60 (-0.96%)</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)]">BSE Sensex</div>
+        <div class="mt-1 text-2xl font-bold tabular-nums">82,179.20</div>
+        <div class="mt-1 text-xs font-mono font-medium text-[var(--error)] tabular-nums">-786.13 (-0.95%)</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)]">Bank Nifty</div>
+        <div class="mt-1 text-2xl font-bold tabular-nums">62,977.10</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)] tabular-nums">-1.46% wk · Sup: 62,500</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)]">USD/INR (29 Dec Fut)</div>
+        <div class="mt-1 text-2xl font-bold tabular-nums">₹92.99</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)] tabular-nums">Approaching ₹93 · Crude &gt;$91</div>
+      </div>
+    </section>
+
+    <!-- Market Breadth Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-2">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="font-semibold">NSE Main-Board Breadth (Dec 24 Close)</span>
+        <span class="text-[var(--muted-foreground)] tabular-nums">
+          <span class="font-semibold text-[var(--success)]">983</span> Advances ·
+          <span class="font-semibold text-[var(--error)]">1,621</span> Declines ·
+          Nifty 50: 8↑ / 42↓
+        </span>
+      </div>
+      <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-[var(--background)] border border-[var(--border)]" role="img" aria-label="983 advancing stocks versus 1621 declining stocks">
+        <div style="width: 37.75%; background: var(--success);"></div>
+        <div style="width: 62.25%; background: var(--error);"></div>
+      </div>
+      <div class="flex flex-wrap justify-between text-xs text-[var(--muted-foreground)]">
+        <span>Nifty 500 52-week highs: <strong class="text-[var(--foreground)] tabular-nums">10</strong></span>
+        <span>Nifty 500 52-week lows: <strong class="text-[var(--foreground)] tabular-nums">26</strong></span>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter by impact">
+          <button type="button" data-impact="All" class="imp-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All Impacts</button>
+          <button type="button" data-impact="Positive" class="imp-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Positive</button>
+          <button type="button" data-impact="Negative" class="imp-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Negative</button>
+          <button type="button" data-impact="Mixed" class="imp-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Mixed / Watch</button>
+        </div>
+        <span id="nse-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Showing 8 updates</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="sm:col-span-2 relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="nse-search" type="search" placeholder="Search stock ticker, sector, Nifty, Tech Mahindra, Titan, FII..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <select id="nse-sector" aria-label="Filter by sector" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="All">All Sectors</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- News & Impact Cards -->
+    <main id="nse-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3" aria-live="polite"></main>
+
+    <p class="text-xs text-[var(--muted-foreground)] pt-1">
+      Disclaimer: Informational market summary based on published news reports up to Dec 26, 2026 — not investment advice. Verify live quotes on NSE India before making trading decisions.
+    </p>
+
+  </div>
+
+  <script>
+    const NSE_UPDATES = [
+      {
+        title: "Nifty & Sensex Slide Ahead of Christmas on US Rate-Hike Fears",
+        date: "2026-12-24",
+        sector: "Broad Market",
+        tickers: "NIFTY 50 · SENSEX",
+        impact: "Negative",
+        news: "On Thursday, Dec 24, Nifty 50 dropped 245.60 points (-0.96%) to 25,280.40 after hitting an intraday high of 25,496.25, while Sensex fell 786.13 points (-0.95%) to 82,179.20. Elevated US bond yields, hot inflation readings, and year-end FII caution triggered late-session selling.",
+        impactText: "Broad risk-off pressure pushed 42 of 50 Nifty stocks lower. Expect cautious sentiment when trading resumes Monday, Dec 28, with thin global year-end volumes amplifying intraday swings.",
+        sourceName: "Kotak Neo",
+        sourceUrl: "https://www.kotakneo.com/news/market-news/closing-bell-24-december-2026-sensex-and-nifty-50-tumble-ahead-of-christmas-close-in-negative-territory/"
+      },
+      {
+        title: "IT & Telecom Drag Indices: Tech Mahindra Falls Over 3%",
+        date: "2026-12-24",
+        sector: "IT & Telecom",
+        tickers: "TECHM · NIFTY IT",
+        impact: "Negative",
+        news: "Selling concentrated in technology and telecom stocks, with Nifty MidSmall IT & Telecom finishing as the worst sectoral performer (-2.72%). Tech Mahindra slipped more than 3% alongside broader weakness in US-rate-sensitive IT exporters.",
+        impactText: "Higher-for-longer US rate expectations hurt valuation multiples for export-driven IT firms. Stabilization in IT stocks early next week is key for any Nifty rebound.",
+        sourceName: "Angel One / Oquilia",
+        sourceUrl: "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+      },
+      {
+        title: "Housing Finance Rallies +2.04% While Bank Nifty Holds Support",
+        date: "2026-12-26",
+        sector: "Banking & Finance",
+        tickers: "BANKNIFTY · HOUSING FIN",
+        impact: "Positive",
+        news: "Despite Thursday's broad sell-off, Nifty Housing Finance led all sectoral indices (+2.04%), and Bank Nifty (62,977.10, -1.46% weekly) held up better than the broader market.",
+        impactText: "Financials are acting as the market's shock absorber. Sustaining above 62,500–62,250 and reclaiming 63,500 on Bank Nifty could trigger a recovery rally toward 64,500.",
+        sourceName: "Liquide / Oquilia",
+        sourceUrl: "https://blog.liquide.life/weekly-review-indian-stock-market-prediction-dec-28th-2026-jan-1st-2027/"
+      },
+      {
+        title: "Adani Enterprises, Grasim & Power Names Buck the Sell-Off",
+        date: "2026-12-24",
+        sector: "Energy & Metals",
+        tickers: "ADANIENT · GRASIM · ADANIPOWER",
+        impact: "Positive",
+        news: "Among the few bright spots in Thursday's session, Adani Enterprises and Grasim Industries led Nifty 50 gainers, with Adani Power, Adani Green Energy, and Adani Energy Solutions also seeing early buying interest.",
+        impactText: "Selective rotation into large-cap conglomerates and energy counters shows domestic buyers are stepping in on dips even when headline indices are weak.",
+        sourceName: "Angel One",
+        sourceUrl: "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+      },
+      {
+        title: "Titan (+2.43%), Power Grid & Trent Show Weekly Resilience",
+        date: "2026-12-26",
+        sector: "Consumer & Retail",
+        tickers: "TITAN · POWERGRID · TRENT",
+        impact: "Positive",
+        news: "Weekly review data highlights relative strength in quality consumer and utility leaders: Titan Company closed at ₹4,776 (+2.43%), Power Grid at ₹267.80 (+0.53%), and Trent at ₹3,211 (+0.47%).",
+        impactText: "Institutional buyers continue favoring visible domestic demand and steady utility cash flows heading into Q4/FY27 earnings season, cushioning downside risk.",
+        sourceName: "Liquide",
+        sourceUrl: "https://blog.liquide.life/weekly-review-indian-stock-market-prediction-dec-28th-2026-jan-1st-2027/"
+      },
+      {
+        title: "HUL, BEL & Bharti Airtel Face Profit-Booking Pressure",
+        date: "2026-12-24",
+        sector: "FMCG & Defence",
+        tickers: "HINDUNILVR · BEL · BHARTIARTL",
+        impact: "Negative",
+        news: "Alongside IT, defensive FMCG and select defence/telecom heavyweights came under pressure on Dec 24, with Hindustan Unilever, Bharat Electronics (BEL), and Bharti Airtel ranking among notable drags.",
+        impactText: "Signals broad de-risking ahead of year-end rather than isolated earnings shocks. Watch whether FMCG demand stabilizes to support broader market recovery.",
+        sourceName: "Angel One / Kotak Neo",
+        sourceUrl: "https://www.angelone.in/news/market-updates/top-gainers-and-losers-on-december-24-2026-adani-enterprises-and-grasim-gain-while-tech-mahindra-drops-over-3"
+      },
+      {
+        title: "Rupee Near ₹93 & Crude Above $91 Squeeze Macro Sentiment",
+        date: "2026-12-26",
+        sector: "Macro & FX",
+        tickers: "USD/INR · CRUDE OIL",
+        impact: "Negative",
+        news: "NSE USD/INR December futures hovered near ₹92.99 heading into the weekend while crude oil stayed elevated above $91 per barrel, keeping inflation concerns front and center.",
+        impactText: "A weaker rupee and costly crude raise input costs for paints, aviation, autos, and oil-marketing firms while weighing on foreign institutional investor (FII) flows.",
+        sourceName: "Liquide / NSE",
+        sourceUrl: "https://blog.liquide.life/weekly-review-indian-stock-market-prediction-dec-28th-2026-jan-1st-2027/"
+      },
+      {
+        title: "2026 Year-Ender: Nifty Down ~3.25% YTD Amid STT Hike & Costs",
+        date: "2026-12-26",
+        sector: "Broad Market",
+        tickers: "NIFTY 50 · F&O",
+        impact: "Mixed",
+        news: "Entering the final trading week of 2026 (Dec 28–Jan 1), Nifty 50 sits roughly 3.25% lower for the year after climbing a 'wall of worry' including FII outflows, higher STT/trading costs, and global rate uncertainty.",
+        impactText: "Higher transaction taxes dampened short-term F&O churn, shifting more retail and domestic focus toward selective stock-picking and quality large-caps for early 2027.",
+        sourceName: "NiftyTrader / HDFC Sky",
+        sourceUrl: "https://www.niftytrader.in/markets/why-nifty-down-3-25-in-2026/"
+      }
+    ];
+
+    let state = { impact: "All", sector: "All", search: "" };
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function impactClass(imp) {
+      if (imp === "Positive") return "imp-pos";
+      if (imp === "Negative") return "imp-neg";
+      return "imp-mix";
+    }
+
+    function populateSectors() {
+      const sel = document.getElementById("nse-sector");
+      const sectors = [...new Set(NSE_UPDATES.map(n => n.sector))].sort();
+      sel.innerHTML = `<option value="All">All Sectors</option>` +
+        sectors.map(s => `<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join("");
+    }
+
+    function render() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = NSE_UPDATES.filter(n => {
+        if (state.impact !== "All" && n.impact !== state.impact) return false;
+        if (state.sector !== "All" && n.sector !== state.sector) return false;
+        if (q) {
+          const hay = `${n.title} ${n.news} ${n.impactText} ${n.tickers} ${n.sector} ${n.sourceName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("nse-count").textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "update" : "updates"}`;
+      const grid = document.getElementById("nse-grid");
+
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="md:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">No NSE updates match your filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(n => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3">
+          <div class="space-y-2.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full font-semibold ${impactClass(n.impact)}">${escapeHtml(n.impact)} Impact</span>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${escapeHtml(n.sector)}</span>
+              <span class="ml-auto font-mono text-[var(--muted-foreground)]">${escapeHtml(n.tickers)}</span>
+            </div>
+
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(n.title)}</h2>
+
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(n.news)}</p>
+
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs space-y-1">
+              <div class="font-semibold text-[var(--foreground)]">Impact &amp; Takeaway</div>
+              <p class="text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(n.impactText)}</p>
+            </div>
+          </div>
+
+          <div class="pt-2 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)]">${formatDate(n.date)}</span>
+            <a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="font-medium text-[var(--link)] hover:underline">
+              Source: ${escapeHtml(n.sourceName)} →
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".imp-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.impact = btn.getAttribute("data-impact");
+        document.querySelectorAll(".imp-pill").forEach(b => {
+          const active = b.getAttribute("data-impact") === state.impact;
+          b.classList.toggle("pill-active", active);
+          b.classList.toggle("bg-transparent", !active);
+        });
+        render();
+      });
+    });
+
+    document.getElementById("nse-sector").addEventListener("change", e => {
+      state.sector = e.target.value;
+      render();
+    });
+    document.getElementById("nse-search").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    populateSectors();
+    render();
+  </script>
+</body>
+</html>
