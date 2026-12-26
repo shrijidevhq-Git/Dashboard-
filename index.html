@@ -59,7 +59,7 @@
       </div>
       <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-        Updated Dec 26, 2026 · 10:30 PM IST
+        Updated Dec 26, 2026 · 11:00 PM IST
       </span>
     </nav>
 
@@ -84,6 +84,81 @@
 
   <script>
     const INITIAL_SCAMS = [
+  {
+    "id": "in-jio-payments-bank-vendor-breach",
+    "title": "Third-Party Vendor System Breach (Jio Payments Bank ₹3.63 Cr Theft)",
+    "date": "2026-12-26",
+    "region": "India",
+    "category": "Corporate & Banking Fraud",
+    "severity": "Critical",
+    "vector": "Vendor Management Portal / IMPS",
+    "sourceName": "The Times of India / Navi Mumbai Cyber Police",
+    "sourceUrl": "https://timesofindia.indiatimes.com/city/navi-mumbai/jio-payments-bank-suffers-rs-3-63-crore-cyber-fraud-after-hackers-compromise-a-software-firms-system-triggering-110-unauthorised-transfers-police-trace-funds-to-mule-accounts-across-india/articleshow/137053226.cms",
+    "story": "Cybercriminals compromised a third-party software vendor connected to Jio Payments Bank, manipulating agent virtual accounts to execute 110 unauthorized IMPS transactions totaling ₹3.63 crore in just 17 minutes. Funds were rapidly routed to mule accounts nationwide before the vendor's system was disconnected, with police freezing approximately ₹68 lakh during initial operations.",
+    "summary": "Hackers breached an external software vendor servicing Jio Payments Bank agents, routing ₹3.63 crore into mule accounts via 110 rapid IMPS transfers in 17 minutes.",
+    "impact": "₹3.63 crore diverted across 110 transactions; approximately ₹68 lakh frozen across mule bank accounts nationwide by Navi Mumbai Cyber Police.",
+    "how": "Perpetrators gained unauthorized access to an external software vendor handling agent transactions, initiating high-frequency IMPS batch transfers every few seconds from virtual pool accounts.",
+    "redFlags": [
+      "Unusual velocity spikes in automated IMPS outward remittances",
+      "Third-party vendor credentials initiating batch payouts outside normal patterns",
+      "High volume of new beneficiary accounts credited within minutes"
+    ],
+    "protect": [
+      "Enforce rigorous zero-trust API boundaries and rate limits on third-party service provider integrations",
+      "Implement real-time velocity alerting and automated kill-switches on bulk IMPS disbursements",
+      "Promptly review banking statements and report unrecognized debits to 1930 and bank helplines"
+    ]
+  },
+  {
+    "id": "us-ftc-last-minute-holiday-scams",
+    "title": "Urgent Holiday Social Media Ad Traps & Spoofed Delivery Texts",
+    "date": "2026-12-21",
+    "region": "US",
+    "category": "E-Commerce & Phishing",
+    "severity": "Medium",
+    "vector": "Social Media Ads / SMS",
+    "sourceName": "FTC Consumer Advice",
+    "sourceUrl": "https://consumer.ftc.gov/consumer-alerts/2026/12/last-minute-reminder-about-how-avoid-holiday-shopping-scams-online",
+    "story": "The FTC warned consumers against deceptive social media ads offering unrealistic last-minute holiday discounts that redirect victims to cloned e-commerce stores designed to harvest payment cards without shipping goods. Scammers paired these storefronts with urgent SMS delivery alerts, coercing shoppers into paying bogus redelivery fees or purchasing gift cards under false shipping deadlines.",
+    "summary": "The FTC issued an advisory on fraudulent social media advertisements promoting fake holiday flash sales and urgent delivery smishing texts asking for bogus redelivery fees.",
+    "impact": "Widespread financial theft and stolen credit card credentials targeting last-minute holiday shoppers through social platform ad networks and spoofed courier SMS messages.",
+    "how": "Scammers place sponsored ads on social platforms featuring popular gift items at deep discounts, driving traffic to counterfeit merchant websites that steal payment data, then follow up with fake courier SMS messages requiring payment to resolve non-existent delivery holds.",
+    "redFlags": [
+      "Deep discounts on scarce holiday merchandise exclusively advertised on social media feeds",
+      "Unsolicited SMS messages claiming package delivery failure requiring payment via link",
+      "Merchants demanding payment via peer-to-peer apps, cryptocurrency, or retail gift cards"
+    ],
+    "protect": [
+      "Navigate directly to known retailer websites or apps rather than clicking links in social media ads",
+      "Verify shipping tracking numbers directly on official courier portals rather than following SMS links",
+      "Always pay with credit cards that provide statutory chargeback protection against non-delivery"
+    ]
+  },
+  {
+    "id": "global-fbi-ic3-cita-lab-recruitment",
+    "title": "Fake Crypto Firm \"CITA Lab\" Dev Interview & Code Review Traps",
+    "date": "2026-12-17",
+    "region": "Global",
+    "category": "Social Engineering & Malware",
+    "severity": "Critical",
+    "vector": "LinkedIn / Git Repositories",
+    "sourceName": "FBI IC3 (Alert I-121726-PSA)",
+    "sourceUrl": "https://www.ic3.gov/PSA/2026/PSA261217",
+    "story": "The FBI's IC3 warned that North Korean state-sponsored threat actors (TraderTraitor) established a fictitious blockchain firm named \"CITA Lab,\" posing as recruiters on professional networks to target cryptocurrency DevOps personnel. Victims were lured into technical job interviews where they were directed to clone and execute malicious Git code review repositories, granting attackers access to corporate networks and crypto reserves.",
+    "summary": "FBI IC3 warned cryptocurrency and tech firms that TraderTraitor threat actors created fictitious firm CITA Lab, using fake recruitment interviews to trick developers into executing malicious Git code review projects.",
+    "impact": "Compromise of developer endpoints, credential theft, and unauthorized access to blockchain enterprise infrastructure and cryptocurrency assets.",
+    "how": "Actors pose as headhunters on LinkedIn and messaging platforms, inviting DevOps developers to interview for high-paying roles and instructing them to clone and run a malicious GitHub/GitLab repository as part of a technical evaluation test.",
+    "redFlags": [
+      "Recruiters requiring candidates to clone and execute arbitrary code on personal or company devices",
+      "Job solicitations from newly registered company domains with minimal verifiable corporate history",
+      "Code review tests containing obfuscated scripts or pre-execution hooks in build configurations"
+    ],
+    "protect": [
+      "Never clone or execute code from external hiring assessments on corporate machines or without sandboxing",
+      "Verify recruiter identities and company registration independently through official company directories",
+      "Deploy endpoint detection and response (EDR) solutions that alert on suspicious child process spawning during Git workflows"
+    ]
+  },
   {
     "id": "in-dual-identity-ios-apps",
     "title": "Apple App Store \"Dual-Identity\" Apps (Hidden Loan & Video Traps)",
