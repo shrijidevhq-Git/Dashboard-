@@ -1,0 +1,995 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cyber Attack Intelligence & Incident Tracker — ScamWatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --card-hover: #24344d;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --critical-bg: rgba(239, 68, 68, 0.15);
+      --critical-border: rgba(239, 68, 68, 0.4);
+      --critical-text: #f87171;
+      --high-bg: rgba(245, 158, 11, 0.15);
+      --high-border: rgba(245, 158, 11, 0.4);
+      --high-text: #fbbf24;
+      --medium-bg: rgba(59, 130, 246, 0.15);
+      --medium-border: rgba(59, 130, 246, 0.4);
+      --medium-text: #60a5fa;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --card-hover: #f1f5f9;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+        --critical-bg: #fee2e2;
+        --critical-border: #fca5a5;
+        --critical-text: #b91c1c;
+        --high-bg: #fef3c7;
+        --high-border: #fcd34d;
+        --high-text: #b45309;
+        --medium-bg: #dbeafe;
+        --medium-border: #93c5fd;
+        --medium-text: #1d4ed8;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .priority-critical {
+      background: var(--critical-bg);
+      border: 1px solid var(--critical-border);
+      color: var(--critical-text);
+    }
+    .priority-high {
+      background: var(--high-bg);
+      border: 1px solid var(--high-border);
+      color: var(--high-text);
+    }
+    .priority-medium {
+      background: var(--medium-bg);
+      border: 1px solid var(--medium-border);
+      color: var(--medium-text);
+    }
+    .card-transition {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .card-transition:hover {
+      background-color: var(--card-hover);
+      transform: translateY(-1px);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Multi-Page Navigation -->
+    <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="index.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          ScamWatch
+        </a>
+        <a href="cyberattacks.html" aria-current="page" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold shadow-sm">
+          Cyber Attacks
+        </a>
+        <a href="nearby.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Nearby (100 km)
+        </a>
+        <a href="metals.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Gold &amp; Silver
+        </a>
+        <a href="braj.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Mathura–Vrindavan
+        </a>
+        <a href="nse.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          NSE Stocks
+        </a>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap text-xs">
+        <span class="relative flex h-2 w-2">
+          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--success)] opacity-75"></span>
+          <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--success)]"></span>
+        </span>
+        Updated Dec 26, 2026 · 11:45 PM IST
+      </span>
+    </nav>
+
+    <!-- Header & Hero Section -->
+    <header class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div class="space-y-1">
+        <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--error)]/15 text-[var(--error)] border border-[var(--error)]/30">
+          <span>Active Threat Monitor</span>
+          <span class="w-1 h-1 rounded-full bg-current"></span>
+          <span>Late 2026 Wave</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Cyber Attack Threat Intelligence</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-2xl">
+          Verified disclosures of high-impact cyber attacks, AI-assisted intrusions, ransomware, and critical infrastructure breaches categorized by region and priority.
+        </p>
+      </div>
+
+      <!-- Action Buttons (Export) -->
+      <div class="flex items-center gap-2 self-start md:self-auto">
+        <button id="btn-export-json" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-1.5">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Export JSON
+        </button>
+        <button id="btn-export-csv" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer flex items-center gap-1.5">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+          Export CSV
+        </button>
+      </div>
+    </header>
+
+    <!-- Executive Metric Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Total Tracked Incidents</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-total" class="text-2xl font-bold tabular-nums">17</span>
+          <span class="text-xs text-[var(--muted-foreground)]">H2 2026</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Verified law enforcement &amp; regulatory disclosures</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">Critical Severity Incidents</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-critical" class="text-2xl font-bold tabular-nums text-[var(--error)]">6</span>
+          <span class="text-xs text-[var(--error)]/80 font-medium">Immediate Impact</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">BFSI heists, OT halts &amp; unauth RCE zero-days</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">India Scope Incidents</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-india" class="text-2xl font-bold tabular-nums text-[var(--warning)]">8</span>
+          <span class="text-xs text-[var(--muted-foreground)]">National Level</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">₹92.5Cr+ siphoned; multi-bank alerts, mills &amp; grid outages</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="text-xs font-medium text-[var(--muted-foreground)]">World Scope Incidents</div>
+        <div class="mt-1.5 flex items-baseline gap-2">
+          <span id="kpi-world" class="text-2xl font-bold tabular-nums text-[var(--primary)]">9</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Global Reach</span>
+        </div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">15 factories shut; 14M+ customer records leaked</div>
+      </div>
+    </section>
+
+    <!-- Filters & Search Toolbar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3.5">
+      <!-- Category Scope Tabs -->
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--border)]">
+          <button id="tab-all" type="button" class="scope-tab px-3 py-1 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-xs transition cursor-pointer" data-category="All">
+            All Incidents (17)
+          </button>
+          <button id="tab-india" type="button" class="scope-tab px-3 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer" data-category="India">
+            India 🇮🇳 (8)
+          </button>
+          <button id="tab-world" type="button" class="scope-tab px-3 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer" data-category="World">
+            World 🌐 (9)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs text-[var(--muted-foreground)]">
+          <span>Sort by:</span>
+          <select id="sort-select" class="bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs rounded-lg px-2.5 py-1 focus:outline-none focus:ring-1 focus:ring-[var(--primary)] cursor-pointer">
+            <option value="priority-desc">Priority: Critical First</option>
+            <option value="date-desc">Date: Most Recent First</option>
+            <option value="title-asc">Title: A–Z</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Secondary Filters & Search Bar -->
+      <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1 border-t border-[var(--border)]">
+        <!-- Search Input -->
+        <div class="sm:col-span-6 relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="search-input" type="search" placeholder="Search target, threat actor, CVE, vector, or keyword..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+
+        <!-- Priority Select -->
+        <div class="sm:col-span-3">
+          <select id="filter-priority" class="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer">
+            <option value="All">All Priorities</option>
+            <option value="Critical">🔴 Critical Priority</option>
+            <option value="High">🟠 High Priority</option>
+            <option value="Medium">🔵 Medium Priority</option>
+          </select>
+        </div>
+
+        <!-- Sector Select -->
+        <div class="sm:col-span-3">
+          <select id="filter-sector" class="w-full bg-[var(--background)] border border-[var(--border)] text-[var(--foreground)] text-xs rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-[var(--primary)] cursor-pointer">
+            <option value="All">All Sectors</option>
+            <option value="BFSI">BFSI / Banking</option>
+            <option value="Infrastructure">Critical Infrastructure &amp; Energy</option>
+            <option value="Government">Government &amp; Public Services</option>
+            <option value="Manufacturing">Manufacturing &amp; Supply Chain</option>
+            <option value="Healthcare">Healthcare</option>
+            <option value="Retail">Retail &amp; Aviation</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <!-- Incidents Counter & Active Filter Tags -->
+    <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)] px-1">
+      <div>
+        Showing <span id="incident-count" class="font-bold text-[var(--foreground)]">17</span> of 17 verified cyber attack incidents
+      </div>
+      <button id="btn-reset-filters" type="button" class="hidden text-[var(--link)] hover:underline cursor-pointer">
+        Reset filters
+      </button>
+    </div>
+
+    <!-- Incident Cards Feed -->
+    <main id="incidents-container" class="space-y-4" aria-live="polite">
+      <!-- Cards rendered via JavaScript -->
+    </main>
+
+  </div>
+
+  <!-- Detailed Incident Dossier Modal -->
+  <div id="dossier-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div id="modal-backdrop" class="fixed inset-0 bg-black/75 backdrop-blur-xs transition-opacity"></div>
+    <div class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-[var(--border)] bg-[var(--card)] p-5 sm:p-6 shadow-2xl space-y-4">
+      <div class="flex items-start justify-between gap-3">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span id="modal-priority-badge" class="px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider"></span>
+            <span id="modal-category-badge" class="px-2 py-0.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]"></span>
+            <span id="modal-date" class="text-xs text-[var(--muted-foreground)]"></span>
+          </div>
+          <h2 id="modal-title" class="text-lg sm:text-xl font-bold text-[var(--foreground)] leading-snug"></h2>
+          <div id="modal-target" class="text-xs font-semibold text-[var(--primary)]"></div>
+        </div>
+        <button id="modal-close-btn" type="button" class="p-1.5 rounded-lg text-[var(--muted-foreground)] hover:text-[var(--foreground)] hover:bg-[var(--card-hover)] transition cursor-pointer" aria-label="Close modal">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="space-y-3 pt-2 border-t border-[var(--border)] text-xs leading-relaxed">
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1">Executive Summary:</span>
+          <p id="modal-summary" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div>
+            <span class="text-[var(--muted-foreground)] block">Vector &amp; Mechanism:</span>
+            <span id="modal-vector" class="font-medium text-[var(--foreground)]"></span>
+          </div>
+          <div>
+            <span class="text-[var(--muted-foreground)] block">Threat Actor / Campaign:</span>
+            <span id="modal-actor" class="font-medium text-[var(--foreground)]"></span>
+          </div>
+          <div>
+            <span class="text-[var(--muted-foreground)] block">Sector Affected:</span>
+            <span id="modal-sector" class="font-medium text-[var(--foreground)]"></span>
+          </div>
+          <div>
+            <span class="text-[var(--muted-foreground)] block">Impact Scale:</span>
+            <span id="modal-impact" class="font-medium text-[var(--error)]"></span>
+          </div>
+        </div>
+
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1">Technical Modus Operandi:</span>
+          <p id="modal-technical" class="text-[var(--muted-foreground)] leading-relaxed"></p>
+        </div>
+
+        <div>
+          <span class="font-semibold text-[var(--foreground)] block mb-1.5">Defensive Mitigations &amp; Action Plan:</span>
+          <ul id="modal-mitigations" class="list-disc list-inside space-y-1 text-[var(--muted-foreground)] pl-1"></ul>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between pt-3 border-t border-[var(--border)]">
+        <a id="modal-source-link" href="#" target="_blank" rel="noopener noreferrer" class="text-xs font-semibold text-[var(--link)] hover:underline inline-flex items-center gap-1">
+          <span>Read Verified Regulatory Source</span>
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        </a>
+        <button id="modal-close-footer" type="button" class="px-3 py-1.5 rounded-lg text-xs font-medium bg-[var(--background)] border border-[var(--border)] hover:bg-[var(--card-hover)] transition cursor-pointer">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const INCIDENTS_DATA = [
+  {
+    "id": "in-boi-bfsi-wave",
+    "title": "Bank of India Suspends Online Transfers Amid BFSI Multi-Bank Cyber Wave",
+    "category": "India",
+    "priority": "Critical",
+    "date": "2026-12-25",
+    "target": "Bank of India & Indian Banking Sector",
+    "sector": "BFSI / Banking",
+    "vector": "API & Transaction Network Intrusion",
+    "threatActor": "Suspected AI-Driven Syndicate",
+    "sourceName": "Economic Times / Jagran Josh",
+    "sourceUrl": "https://m.economictimes.com/wealth/invest/multiple-banks-report-cyberattack-incidents-in-december-2026-know-your-rights-and-what-you-can-do-in-emergency-cases/articleshow/137054274.cms",
+    "summary": "State-owned Bank of India (BOI) paused online transfers, net banking, and UPI/QR merchant settlements on Dec 24–25 following an attempted cyber breach in its transfer environment. The event capped a disruptive 12-day wave where six Indian banks reported cybersecurity incidents, triggering emergency RBI circulars and parliamentary scrutiny.",
+    "impact": "Millions of retail and corporate payments disrupted nationwide during year-end settlement cycles; multiple public sector and private lenders placed on heightened alert.",
+    "technicalDetails": "Attackers attempted to probe transaction routing interfaces and settlement channels. BOI implemented protective gateway isolation to prevent unauthorized outflows before funds were siphoned.",
+    "mitigations": [
+      "Continuous behavioral anomaly detection on RTGS/NEFT/IMPS outbound message streams",
+      "Dynamic session re-authentication for high-volume automated corporate settlements",
+      "Immediate reporting within the 6-hour regulatory SLA under RBI DAKSH guidelines"
+    ]
+  },
+  {
+    "id": "in-mahapay-bom-breach",
+    "title": "Bank of Maharashtra ₹92.54 Crore Cyber Breach (MahaPay Portal Compromise)",
+    "category": "India",
+    "priority": "Critical",
+    "date": "2026-12-20",
+    "target": "Bank of Maharashtra (MahaPay Portal)",
+    "sector": "BFSI / Banking",
+    "vector": "Maker-Checker Bypass & OTP Tampering",
+    "threatActor": "Unknown Transnational Syndicate",
+    "sourceName": "The Hindu / Pune Cyber Police",
+    "sourceUrl": "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-fraud-otp-maker-checker-system-tampered-1113-transactions-made-to-accounts-in-57-banks/article71837595.ece",
+    "summary": "Cybercriminals compromised the MahaPay corporate banking portal between Dec 14 and 17, bypassing dual-approval (maker-checker) and OTP verification controls. Attackers executed 1,113 fraudulent transfers siphoning ₹92.54 Cr from BCCI (₹3.92 Cr) and Maharashtra state rural road accounts into 1,100+ mule accounts across 57 banks.",
+    "impact": "₹92.54 Cr siphoned; bank restored ₹90.06 Cr to customer accounts while police froze ₹17.5 Cr across beneficiary networks. Six suspects detained by Pune Police.",
+    "technicalDetails": "Perpetrators manipulated the disbursement web application logic, circumventing server-side authorization enforcement and intercepting OTP validation calls to execute bulk transaction batches without senior checker sign-off.",
+    "mitigations": [
+      "Hardware token-based cryptographically bound MFA for payment authorizers",
+      "Server-side immutable validation of maker and checker identities with out-of-band verification",
+      "Real-time velocity limiting and hold-back thresholds on rapid batch payouts"
+    ]
+  },
+  {
+    "id": "in-crafty-falcon-certin",
+    "title": "CERT-In Issues Critical Advisory on AI Threat Actor 'Crafty Falcon' Targeting BFSI APIs",
+    "category": "India",
+    "priority": "Critical",
+    "date": "2026-12-17",
+    "target": "NBFCs, Fintechs & Payment Aggregators",
+    "sector": "BFSI / Banking",
+    "vector": "Autonomous AI Agentic Frameworks (ARTEX, PentAGI)",
+    "threatActor": "CRAFTY FALCON (AI-Assisted)",
+    "sourceName": "CERT-In CSIRT-Fin (CIAD-2026-0058)",
+    "sourceUrl": "https://shieldworkz.com/blogs/india-s-banking-cybersecurity-crisis-and-the-next-frontier-of-financial-infrastructure-risk",
+    "summary": "CERT-In's financial response team CSIRT-Fin alerted financial institutions to 'Crafty Falcon,' an AI-assisted threat actor weaponizing autonomous agentic tools (ARTEX, PentAGI, CyberStrikeAI) to discover non-production environments and invoke internal payment and disbursement APIs directly.",
+    "impact": "Documented single-incident losses exceeding ₹41.27 Cr in 121 automated transactions within 3.5 hours; repeated attacks against remediated fintech entities timed to holiday weekends.",
+    "technicalDetails": "Intruders leverage offensive LLM frameworks to craft custom exploitation scripts, bypass IP allowlists via shared third-party fetchers, alter approval records inside payment workflows, and validate cash-out channels with micro-rupee test debits.",
+    "mitigations": [
+      "Zero Trust API gateways with strict mutual TLS (mTLS) and token binding",
+      "Complete network isolation and credential segregation between staging/testing and production APIs",
+      "Automated rate-limiting on payout disbursement endpoints"
+    ]
+  },
+  {
+    "id": "in-bescom-solar-outage",
+    "title": "Cyberattack Disrupts BESCOM Solar Rooftop Portal & Energy Infrastructure",
+    "category": "India",
+    "priority": "High",
+    "date": "2026-12-26",
+    "target": "Bangalore Electricity Supply Company (BESCOM)",
+    "sector": "Critical Infrastructure / Energy",
+    "vector": "Server Intrusion & Service Denial",
+    "threatActor": "Under CID Investigation",
+    "sourceName": "Business Standard",
+    "sourceUrl": "https://www.business-standard.com/india-news/cyberattack-disrupts-bescom-s-solar-rooftop-services-fir-registered-126122600719_1.html",
+    "summary": "A cyberattack struck the digital infrastructure of Bengaluru's power distribution utility BESCOM on Dec 26, knocking out public-facing solar rooftop application portals, net metering verification, and subsidy disbursement trackers. BESCOM filed an official FIR with Karnataka CID Cybercrime.",
+    "impact": "Suspension of rooftop solar grid synchronization and consumer subsidy processing across Bengaluru and surrounding Karnataka districts.",
+    "technicalDetails": "Malicious actors launched targeted intrusion attempts against BESCOM's digital service endpoints, corrupting database connection pools and prompting emergency server disconnection.",
+    "mitigations": [
+      "Rigorous air-gapping and perimeter segmentation between public citizen portals and SCADA/grid networks",
+      "Continuous file integrity monitoring (FIM) and automated backup restoration",
+      "DDoS shielding and web application firewall (WAF) rate inspection"
+    ]
+  },
+  {
+    "id": "in-rajasthan-digital-blackout",
+    "title": "Rajasthan Shuts Down 160+ Government Websites to Contain Cyber Threat",
+    "category": "India",
+    "priority": "High",
+    "date": "2026-12-24",
+    "target": "Government of Rajasthan State Data Center",
+    "sector": "Government & Public Services",
+    "vector": "State Data Center Network Intrusion Attempt",
+    "threatActor": "Unattributed State / Hacktivist",
+    "sourceName": "ThePrint / PTI",
+    "sourceUrl": "https://theprint.in/india/cyber-threat-contained-no-data-lost-rajasthan-minister-junks-cong-claims-on-websites-shutdown/3137226/",
+    "summary": "State authorities in Rajasthan ordered an emergency shutdown of over 160 government department portals, administrative dashboards, and online citizen services on Dec 24 following the detection of an active cyber threat inside the State Data Center. Officials confirmed containment with no data loss.",
+    "impact": "Multi-day outage of citizen land records, pension verification, and departmental workflow portals before phased restoration on Dec 26.",
+    "technicalDetails": "Network sensors detected unauthorized lateral scans and privilege escalation attempts within the unified state data cluster, prompting automated failover and network isolation to prevent ransomware deployment.",
+    "mitigations": [
+      "Micro-segmentation of departmental server clusters across state data centers",
+      "Mandatory privileged access management (PAM) and session recording for admin accounts",
+      "Rapid vulnerability patching across exposed IIS and Linux Apache hosts"
+    ]
+  },
+  {
+    "id": "in-interstate-2500cr-ring",
+    "title": "Assam Police Uncovers ₹2,500 Crore Transnational Cyber Crime & Mule Network",
+    "category": "India",
+    "priority": "High",
+    "date": "2026-12-26",
+    "target": "Indian Financial & Banking Channels",
+    "sector": "Financial Infrastructure",
+    "vector": "Multi-Tier Money Mule Networks & Forged Corporate Entities",
+    "threatActor": "Transnational Cybercrime Syndicate",
+    "sourceName": "Economic Times",
+    "sourceUrl": "https://m.economictimes.com/news/india/assam-police-arrest-wanted-accused-wazahat-khan-in-kolkata-over-rs-2500-crore-cyber-fraud/articleshow/137061537.cms",
+    "summary": "Assam Police executed a precision operation in Kolkata to arrest prime accused Wazahat Khan, unravelling an international cyber fraud and money laundering syndicate responsible for siphoning over ₹2,500 crore through compromised corporate bank accounts, shell companies, and crypto bridges.",
+    "impact": "Uncovered nationwide money mule infrastructure funnelling illicit proceeds from digital arrest extortion, fake trading apps, and loan scams overseas.",
+    "technicalDetails": "The syndicate operated 40+ corporate current accounts with forged rubber stamps, routing illicit inflows within minutes through tiered transfers to defeat bank lien-marking and 1930 freezing orders.",
+    "mitigations": [
+      "Enhanced automated KYC verification and dormant account reactivation checks by commercial banks",
+      "AI-powered transaction graph analytics linking corporate accounts to flagged mobile IMEIs",
+      "Real-time data sharing between state cyber cells and the National Cyber Crime Reporting Portal"
+    ]
+  },
+  {
+    "id": "in-ios-dual-identity-apps",
+    "title": "I4C Issues National Alert: 'Dual-Identity' Trojan Apps Infiltrate Apple App Store",
+    "category": "India",
+    "priority": "High",
+    "date": "2026-12-25",
+    "target": "Indian iPhone Users & Digital Lending Consumers",
+    "sector": "Mobile & Consumer Tech",
+    "vector": "App Store Listing Evasion & Dynamic UI Camouflage",
+    "threatActor": "Overseas Illegal Lending Syndicates",
+    "sourceName": "I4C CyberDost / VARINDIA",
+    "sourceUrl": "https://www.varindia.com/news/Government-warns-iPhone-users-against-%E2%80%98dual-identity%E2%80%99-apps-on-Apple%E2%80%99s-App-Store",
+    "summary": "The Indian Cyber Crime Coordination Centre (I4C) under the Ministry of Home Affairs warned iPhone users that deceptive iOS apps passing Apple App Store review as innocent utility tools (calculators, planners) switch faces after install into illegal loan sharks, blackmailing victims using exfiltrated photos.",
+    "impact": "Contributed to over 66,772 digital lending fraud complaints in 2026 (674 illegal loan apps blocked); shatters perceived security immunity of Apple's walled garden.",
+    "technicalDetails": "Malware operators use geofenced server-side command triggers that display harmless calculator UIs to Apple app reviewers, but switch to predatory lending webviews when opened by Indian IP addresses.",
+    "mitigations": [
+      "Revocation of contacts, camera, and gallery permissions for non-essential utility apps in iOS Settings",
+      "Dynamic behavior analysis and live telemetry review by app store operators post-approval",
+      "Immediate reporting of disguised apps to cybercrime.gov.in (Helpline: 1930)"
+    ]
+  },
+  {
+    "id": "in-renuka-sugars-ransomware",
+    "title": "Shree Renuka Sugars Server Ransomware Disruption Across 8 Mills",
+    "category": "India",
+    "priority": "High",
+    "date": "2026-12-26",
+    "target": "Shree Renuka Sugars (Wilmar International Group)",
+    "sector": "Manufacturing & Supply Chain",
+    "vector": "Central Server Ransomware Intrusion",
+    "threatActor": "Unattributed Ransomware Syndicate",
+    "sourceName": "ChiniMandi / Economic Times / SEBI",
+    "sourceUrl": "https://www.chinimandi.com/shree-renuka-sugars-keeps-cane-procurement-running-despite-ransomware-attack-eight-mills-impacted/",
+    "summary": "India's largest sugar refiner Shree Renuka Sugars experienced a ransomware attack affecting central server infrastructure across eight sugar manufacturing units during the peak crushing season. The company filed disclosures with NSE/BSE under SEBI LODR Regulation 30 while initiating containment protocols to safeguard weighment and enterprise ERP networks.",
+    "impact": "IT networks across eight mills impacted during critical seasonal harvesting; manual weight slips and emergency procurement protocols activated to keep cane crushing continuous.",
+    "technicalDetails": "Ransomware payload encrypted enterprise servers and internal network shares. Local operational technology (OT) and crushing mill control systems remained physically segregated, preventing industrial line failure.",
+    "mitigations": [
+      "Strict air-gapping and network isolation between corporate IT Active Directory and factory floor ICS/SCADA controllers",
+      "Offline, tamper-proof immutable data backups for dispatch, logistics, and farmer settlement databases",
+      "Deployment of endpoint detection and response (EDR) sensors across all peripheral manufacturing site gateways"
+    ]
+  },
+  {
+    "id": "world-nemesiis-global-rce",
+    "title": "Global Mass-Exploitation of 'NemesIIS' (CVE-2026-142748): 3,700+ Enterprise Servers Breached",
+    "category": "World",
+    "priority": "Critical",
+    "date": "2026-12-15",
+    "target": "Global Microsoft IIS & ASP.NET Infrastructure",
+    "sector": "Enterprise Software & Cloud",
+    "vector": "Unauthenticated Remote Code Execution (Single HTTP Request)",
+    "threatActor": "ARTEX Autonomous AI Frameworks & Mallox Ransomware",
+    "sourceName": "CISA / UK NCSC / Aviatrix Threat Research",
+    "sourceUrl": "https://aviatrix.ai/threat-research-center/critical-nemesiis-microsoft-flaw-widely-exploited-attacks-cve-2026-142748/",
+    "summary": "Within hours of Microsoft's December 2026 Patch Tuesday, threat actors began mass-exploiting CVE-2026-142748 (NemesIIS), an unauthenticated RCE flaw in classic ASP.NET on IIS. Attackers compromised over 3,700 enterprise web servers across 3,350+ organizations globally, deploying Mallox ransomware, webshells, and cloud credential harvesters.",
+    "impact": "Widespread compromise across government agencies, financial institutions, and Fortune 500 portals; emergency binding operational directives issued by US CISA and UK NCSC.",
+    "technicalDetails": "A single crafted HTTP GET request triggers memory corruption within the ASP.NET request processing pipeline, allowing arbitrary code execution at SYSTEM privilege without requiring valid credentials.",
+    "mitigations": [
+      "Immediate application of Microsoft December 2026 security updates across all IIS servers",
+      "Inspection and blocking of anomalous URI encodings and long request headers at WAF perimeter",
+      "Restricting internet access to management portals (OWA, SharePoint, RDWeb) via VPN or Zero Trust Network Access"
+    ]
+  },
+  {
+    "id": "world-lg-battery-shutdown",
+    "title": "LG Industrial Cyberattack Forces Shutdown of 15 Battery Facilities Worldwide",
+    "category": "World",
+    "priority": "Critical",
+    "date": "2026-12-18",
+    "target": "LG Energy Solution, LG CNS, LG Electronics",
+    "sector": "Industrial Manufacturing & Supply Chain",
+    "vector": "VDI Ingress & Lateral Movement into OT Networks",
+    "threatActor": "Suspected Nation-State Actor",
+    "sourceName": "Aviatrix Threat Research Center / South Korea MSIT",
+    "sourceUrl": "https://aviatrix.ai/threat-research-center/lg-probe-south-korea-industrial-cyber-defenses-korean-2026/",
+    "summary": "A coordinated multi-entity cyber intrusion targeting LG Energy Solution, LG CNS, and LG Electronics breached virtual desktop infrastructure (VDI) and crossed into operational technology (OT) manufacturing networks, forcing the world's third-largest EV battery manufacturer to halt operations across 15 global factories for 3 days.",
+    "impact": "Severe global EV battery supply chain disruption affecting major automakers in US, Europe, and Asia; national security probe launched by South Korea's Ministry of Science and ICT.",
+    "technicalDetails": "Attackers exploited a shared VDI environment managed by LG CNS as initial entry, harvested administrative credentials, and pivoted across segmented network boundaries into manufacturing floor controllers before pre-ransomware staging was halted.",
+    "mitigations": [
+      "Strict physical and logical air-gapping between enterprise IT/VDI and factory OT industrial control networks",
+      "Enforcing strict multifactor authentication and continuous posture checks on all remote VDI gateways",
+      "Immutable configuration backups for industrial PLCs and manufacturing automation servers"
+    ]
+  },
+  {
+    "id": "world-premier-healthcare-ransomware",
+    "title": "Healthcare Purchasing Giant Premier Inc. Targeted by Redwire Ransomware Syndicate",
+    "category": "World",
+    "priority": "Critical",
+    "date": "2026-12-25",
+    "target": "Premier Inc. (Hospital Supply & Analytics)",
+    "sector": "Healthcare & Critical Infrastructure",
+    "vector": "Double-Extortion Ransomware",
+    "threatActor": "Redwire Ransomware Group",
+    "sourceName": "TMCnet / Healthcare Infosec",
+    "sourceUrl": "https://insight.tmcnet.com/insight/ransomware-group-claims-345000-premier-profiles-in-data-theft-4d6e67",
+    "summary": "Ransomware group Redwire published Premier Inc. on its dark web leak portal on Dec 24, claiming theft of 345,000 healthcare professional profiles, medical license numbers, and hospital purchasing databases. Premier coordinates procurement for thousands of US hospitals and healthcare facilities.",
+    "impact": "High risk of credential stuffing and spear-phishing against clinical staff across major hospital networks; potential exposure of proprietary medical supply procurement contracts.",
+    "technicalDetails": "Attackers claimed exfiltration of SQL database dumps containing healthcare employee records and purchasing transaction logs prior to launching extortion demands.",
+    "mitigations": [
+      "Implementation of egress data loss prevention (DLP) monitoring on healthcare database exports",
+      "Network isolation of administrative analytics platforms from core hospital medical systems",
+      "Mandatory password resets and credential monitoring for affiliated healthcare personnel"
+    ]
+  },
+  {
+    "id": "world-snappi-bank-christmaseve",
+    "title": "Greek Digital Bank Snappi Struck by Christmas Eve Cyber Intrusion",
+    "category": "World",
+    "priority": "High",
+    "date": "2026-12-26",
+    "target": "Snappi Digital Bank (Greece)",
+    "sector": "BFSI / Banking",
+    "vector": "Cloud Application Layer Intrusion",
+    "threatActor": "Under Forensic Investigation",
+    "sourceName": "Anadolu Agency (AA)",
+    "sourceUrl": "https://www.aa.com.tr/en/europe/cyberattack-on-greek-digital-bank-snappi-may-affect-over-20-700-customers/4171722",
+    "summary": "Greek digital bank Snappi confirmed on Dec 26 that it suffered a cyberattack on Christmas Eve affecting personal and banking data for over 20,700 customers. The bank initiated emergency system lockdowns, notified the European Central Bank (ECB), and launched a forensic investigation.",
+    "impact": "Potential exposure of customer PII and transaction records across 20,700 digital accounts; temporary disruption to mobile banking authorization services.",
+    "technicalDetails": "Intruders gained unauthorized access to an exposed cloud microservice endpoint handling customer onboarding, intercepting profile tokens and initiating data exfiltration.",
+    "mitigations": [
+      "Rigorous API endpoint authentication and rate-limiting on customer identity microservices",
+      "Comprehensive cloud security posture management (CSPM) audits across European fintech deployments",
+      "Enhanced customer notification and free identity theft monitoring services"
+    ]
+  },
+  {
+    "id": "world-woolworths-14m-records",
+    "title": "Woolworths Australia Outage Extends as Cyberattack Exposes 14 Million Records",
+    "category": "World",
+    "priority": "High",
+    "date": "2026-12-13",
+    "target": "Woolworths Group (Australia)",
+    "sector": "Retail & Consumer Supply Chain",
+    "vector": "Customer Database Breach & Infrastructure Sabotage",
+    "threatActor": "Unknown Criminal Group",
+    "sourceName": "The Guardian / CYFIRMA / ASD",
+    "sourceUrl": "https://www.theguardian.com/technology/cybercrime",
+    "summary": "Australia's largest supermarket chain Woolworths took its online grocery ordering, delivery routing, and Everyday Rewards app offline following dual cyber intrusions that compromised customer databases containing up to 14 million records (names, DOBs, rewards card numbers).",
+    "impact": "Severe retail logistics disruption during peak holiday shopping; millions of online grocery delivery orders cancelled nationwide across Australia.",
+    "technicalDetails": "Attackers breached an unsegmented internal API layer connecting customer reward profiles to the e-commerce fulfillment platform, attempting ransom extortion and sabotaging backend order processing queues.",
+    "mitigations": [
+      "Database tokenization and encryption of customer loyalty identifiers at rest",
+      "Decoupling of front-end loyalty services from core grocery logistics and fulfillment pipelines",
+      "Immediate implementation of MFA for all digital customer account access"
+    ]
+  },
+  {
+    "id": "world-changi-airport-cloud-breach",
+    "title": "Singapore Changi Airport Cloud Breach Exposes 1.7 Million Passenger Records",
+    "category": "World",
+    "priority": "High",
+    "date": "2026-12-10",
+    "target": "Changi Airport Group (Singapore)",
+    "sector": "Aviation & Critical Transportation",
+    "vector": "Cloud Support Environment Misconfiguration",
+    "threatActor": "Unattributed Threat Group",
+    "sourceName": "CYFIRMA / Singapore Cyber Security Agency",
+    "sourceUrl": "https://www.cyfirma.com/cyberpedia/recent-cyber-attacks/",
+    "summary": "Changi Airport Group detected unauthorized access to a third-party cloud-based environment hosting customer support systems, exposing booking records and passport details for 1.7 million passengers. Critical flight management and airport perimeter security systems were not breached.",
+    "impact": "Significant privacy breach involving international traveler passport records; prompted regulatory investigation under Singapore's Personal Data Protection Act (PDPA).",
+    "technicalDetails": "Attackers leveraged compromised credentials to access an AWS cloud storage bucket containing unencrypted archived passenger inquiry records.",
+    "mitigations": [
+      "Mandatory default-deny access policies and server-side encryption with customer-managed keys (KMS) on all cloud storage buckets",
+      "Regular cloud posture auditing and automated detection of publicly readable resources",
+      "Redaction of passport and identity numbers in secondary customer support data stores"
+    ]
+  },
+  {
+    "id": "world-caixa-geral-portugal",
+    "title": "Portugal's Caixa Geral de Depósitos Hit by Cyberattack Halting Digital Banking",
+    "category": "World",
+    "priority": "High",
+    "date": "2026-12-21",
+    "target": "Caixa Geral de Depósitos (CGD Portugal)",
+    "sector": "BFSI / European Banking",
+    "vector": "Volumetric DDoS & Web Banking Disruption",
+    "threatActor": "Pro-Russian Hacktivist Syndicate",
+    "sourceName": "HelloBanker / European BFSI Alerts",
+    "sourceUrl": "https://hellobanker.in/list-of-cyber-attacks-on-banks-in-26-27/",
+    "summary": "Portugal's largest state-owned bank, Caixa Geral de Depósitos, was hit by a targeted cyber offensive that paralyzed its online banking platform, customer app, and corporate transaction portal during the pre-Christmas financial rush.",
+    "impact": "Millions of Portuguese consumers and enterprises locked out of online account balances and wire transfers for over 36 hours.",
+    "technicalDetails": "Attackers combined multi-gigabit volumetric network floods with application-layer HTTP flood attacks targeting login endpoints to exhaust server state tables and backend authentication gateways.",
+    "mitigations": [
+      "Deployment of upstream cloud-based DDoS scrubbing centers capable of absorbing multi-Tbps floods",
+      "Adaptive challenge-response and rate limiting at the edge for critical authentication URIs",
+      "Pre-configured emergency read-only status and alternate transaction routing channels"
+    ]
+  },
+  {
+    "id": "world-fidelity-pension-breach",
+    "title": "Pension & Investment Provider Fidelity Discloses Cyber Attack on Customer Data",
+    "category": "World",
+    "priority": "High",
+    "date": "2026-12-23",
+    "target": "Fidelity Investments / Pension Services",
+    "sector": "Wealth Management & Financial Services",
+    "vector": "Backend Customer Data Exfiltration",
+    "threatActor": "Under Investigation",
+    "sourceName": "The Guardian",
+    "sourceUrl": "https://www.theguardian.com/technology/cybercrime",
+    "summary": "Global asset manager and pension administrator Fidelity confirmed that sensitive customer data was accessed and stolen during a sophisticated cyber intrusion into customer account support infrastructure.",
+    "impact": "Retirement and pension account holders exposed to targeted spear-phishing and SIM-swap account takeover attempts; heightened monitoring instituted across retirement platforms.",
+    "technicalDetails": "Intruders obtained unauthorized access through a service provider integration portal, navigating laterally into backend customer database views containing account numbers and identity information.",
+    "mitigations": [
+      "Strict third-party vendor access controls with time-bound, just-in-time (JIT) privilege grants",
+      "Mandatory passkey or hardware security key authentication for retirement fund disbursements",
+      "24/7 dark web threat monitoring for leaked customer account credentials"
+    ]
+  },
+  {
+    "id": "world-w3c-infrastructure-breach",
+    "title": "World Wide Web Consortium (W3C) Discloses Internal Infrastructure Compromise",
+    "category": "World",
+    "priority": "Medium",
+    "date": "2026-12-20",
+    "target": "World Wide Web Consortium (W3C)",
+    "sector": "Internet Standards & Web Governance",
+    "vector": "Internal Infrastructure Intrusion",
+    "threatActor": "Unidentified Hacker",
+    "sourceName": "W3C Security Advisory",
+    "sourceUrl": "https://www.w3.org/blog/2026/security-incident-of-19-20-december-2026/",
+    "summary": "The World Wide Web Consortium (W3C) confirmed that an unauthorized attacker gained access to parts of its internal IT infrastructure on Dec 19–20. W3C initiated emergency containment protocols, credential resets, and an audit of web standard publishing repositories.",
+    "impact": "No tampering with official web standards or specifications was detected; precautionary password reset required for all W3C members and working group contributors.",
+    "technicalDetails": "The attacker breached an internal server through an unpatched auxiliary service, attempting to explore internal code repositories before automated alerting triggered network isolation.",
+    "mitigations": [
+      "Cryptographic code signing on all web standards releases and specification drafts",
+      "Comprehensive multi-factor authentication enforcement on all working group collaboration portals",
+      "Automated vulnerability scanning and immutable logging across standards repository hosts"
+    ]
+  }
+];
+
+    const state = {
+      category: "All",
+      priority: "All",
+      sector: "All",
+      sort: "priority-desc",
+      search: ""
+    };
+
+    const PRIORITY_RANK = { Critical: 3, High: 2, Medium: 1 };
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function getPriorityBadgeClass(p) {
+      if (p === "Critical") return "priority-critical";
+      if (p === "High") return "priority-high";
+      return "priority-medium";
+    }
+
+    function getFilteredIncidents() {
+      const q = state.search.trim().toLowerCase();
+      let list = INCIDENTS_DATA.filter(item => {
+        if (state.category !== "All" && item.category !== state.category) return false;
+        if (state.priority !== "All" && item.priority !== state.priority) return false;
+        if (state.sector !== "All" && !item.sector.toLowerCase().includes(state.sector.toLowerCase())) return false;
+        if (q) {
+          const haystack = (item.title + " " + item.target + " " + item.summary + " " + item.vector + " " + item.threatActor + " " + item.sector + " " + item.technicalDetails + " " + item.impact).toLowerCase();
+          if (!haystack.includes(q)) return false;
+        }
+        return true;
+      });
+
+      list.sort((a, b) => {
+        if (state.sort === "priority-desc") {
+          const pDiff = (PRIORITY_RANK[b.priority] || 0) - (PRIORITY_RANK[a.priority] || 0);
+          if (pDiff !== 0) return pDiff;
+          return b.date.localeCompare(a.date);
+        }
+        if (state.sort === "date-desc") {
+          return b.date.localeCompare(a.date);
+        }
+        if (state.sort === "title-asc") {
+          return a.title.localeCompare(b.title);
+        }
+        return 0;
+      });
+
+      return list;
+    }
+
+    function renderIncidents() {
+      const filtered = getFilteredIncidents();
+      const container = document.getElementById("incidents-container");
+      const countEl = document.getElementById("incident-count");
+      const resetBtn = document.getElementById("btn-reset-filters");
+
+      countEl.textContent = filtered.length;
+
+      const isFiltered = state.category !== "All" || state.priority !== "All" || state.sector !== "All" || state.search !== "";
+      resetBtn.classList.toggle("hidden", !isFiltered);
+
+      if (!filtered.length) {
+        container.innerHTML = '<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center space-y-2">' +
+          '<svg class="mx-auto text-[var(--muted-foreground)]" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>' +
+          '<div class="text-sm font-semibold text-[var(--foreground)]">No cyber attack incidents match your filter</div>' +
+          '<div class="text-xs text-[var(--muted-foreground)]">Try clearing your search query or selecting "All Incidents".</div>' +
+        '</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(item => {
+        const priorityClass = getPriorityBadgeClass(item.priority);
+        const scopeFlag = item.category === "India" ? "🇮🇳 India" : "🌐 World";
+        return '<article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-3 card-transition shadow-xs">' +
+          '<div class="flex flex-wrap items-center justify-between gap-2">' +
+            '<div class="flex flex-wrap items-center gap-2">' +
+              '<span class="px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider ' + priorityClass + '">' +
+                escapeHtml(item.priority) + ' Priority' +
+              '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]">' +
+                scopeFlag +
+              '</span>' +
+              '<span class="px-2 py-0.5 rounded-md text-xs font-medium border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">' +
+                escapeHtml(item.sector) +
+              '</span>' +
+            '</div>' +
+            '<div class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">' +
+              formatDate(item.date) +
+            '</div>' +
+          '</div>' +
+
+          '<div>' +
+            '<h2 class="text-base sm:text-lg font-bold text-[var(--foreground)] leading-snug">' +
+              escapeHtml(item.title) +
+            '</h2>' +
+            '<div class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">' +
+              '<span class="text-[var(--primary)] font-medium">Target: ' + escapeHtml(item.target) + '</span>' +
+              '<span class="text-[var(--muted-foreground)]">·</span>' +
+              '<span class="text-[var(--muted-foreground)]">Vector: ' + escapeHtml(item.vector) + '</span>' +
+              '<span class="text-[var(--muted-foreground)]">·</span>' +
+              '<span class="text-[var(--muted-foreground)]">Actor: ' + escapeHtml(item.threatActor) + '</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">' +
+            escapeHtml(item.summary) +
+          '</p>' +
+
+          '<div class="p-3 rounded-lg bg-[var(--background)] border border-[var(--border)] space-y-1 text-xs">' +
+            '<div class="flex items-start gap-1.5">' +
+              '<span class="font-semibold text-[var(--foreground)] shrink-0">Impact:</span>' +
+              '<span class="text-[var(--error)]/90">' + escapeHtml(item.impact) + '</span>' +
+            '</div>' +
+            '<div class="flex items-start gap-1.5">' +
+              '<span class="font-semibold text-[var(--foreground)] shrink-0">Modus Operandi:</span>' +
+              '<span class="text-[var(--muted-foreground)]">' + escapeHtml(item.technicalDetails) + '</span>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="flex flex-wrap items-center justify-between gap-3 pt-1">' +
+            '<button type="button" class="btn-open-dossier text-xs font-semibold text-[var(--primary)] hover:underline inline-flex items-center gap-1 cursor-pointer" data-id="' + escapeHtml(item.id) + '">' +
+              '<span>View Incident Dossier &amp; Mitigations</span>' +
+              '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>' +
+            '</button>' +
+
+            '<a href="' + escapeHtml(item.sourceUrl) + '" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] hover:underline inline-flex items-center gap-1">' +
+              '<span>Source: ' + escapeHtml(item.sourceName) + '</span>' +
+              '<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>' +
+            '</a>' +
+          '</div>' +
+        '</article>';
+      }).join("");
+
+      // Bind dossier buttons
+      document.querySelectorAll(".btn-open-dossier").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-id");
+          const item = INCIDENTS_DATA.find(i => i.id === id);
+          if (item) openModal(item);
+        });
+      });
+    }
+
+    function openModal(item) {
+      document.getElementById("modal-title").textContent = item.title;
+      document.getElementById("modal-target").textContent = "Target Entity: " + item.target;
+      document.getElementById("modal-date").textContent = formatDate(item.date);
+      document.getElementById("modal-category-badge").textContent = item.category === "India" ? "🇮🇳 India Incident" : "🌐 World Incident";
+      
+      const pBadge = document.getElementById("modal-priority-badge");
+      pBadge.textContent = item.priority + " Priority";
+      pBadge.className = "px-2 py-0.5 rounded-md text-xs font-bold uppercase tracking-wider " + getPriorityBadgeClass(item.priority);
+
+      document.getElementById("modal-summary").textContent = item.summary;
+      document.getElementById("modal-vector").textContent = item.vector;
+      document.getElementById("modal-actor").textContent = item.threatActor;
+      document.getElementById("modal-sector").textContent = item.sector;
+      document.getElementById("modal-impact").textContent = item.impact;
+      document.getElementById("modal-technical").textContent = item.technicalDetails;
+
+      const mitList = document.getElementById("modal-mitigations");
+      mitList.innerHTML = (item.mitigations || []).map(m => "<li>" + escapeHtml(m) + "</li>").join("");
+
+      const link = document.getElementById("modal-source-link");
+      link.href = item.sourceUrl;
+      link.querySelector("span").textContent = "Source: " + item.sourceName + " →";
+
+      const modal = document.getElementById("dossier-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeModal() {
+      const modal = document.getElementById("dossier-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
+
+    function updateScopeTabs() {
+      document.querySelectorAll(".scope-tab").forEach(tab => {
+        const cat = tab.getAttribute("data-category");
+        const isActive = cat === state.category;
+        tab.className = isActive
+          ? "scope-tab px-3 py-1 rounded-md text-xs font-semibold bg-[var(--card)] text-[var(--foreground)] shadow-xs transition cursor-pointer"
+          : "scope-tab px-3 py-1 rounded-md text-xs font-medium text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition cursor-pointer";
+      });
+    }
+
+    function exportJSON() {
+      const filtered = getFilteredIncidents();
+      const blob = new Blob([JSON.stringify(filtered, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cyber-attacks-intelligence-" + new Date().toISOString().slice(0, 10) + ".json";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportCSV() {
+      const rows = getFilteredIncidents();
+      const headers = ["ID", "Priority", "Category", "Date", "Target", "Sector", "Vector", "Threat Actor", "Summary", "Impact", "Source", "URL"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => [
+          r.id,
+          r.priority,
+          r.category,
+          r.date,
+          r.target,
+          r.sector,
+          r.vector,
+          r.threatActor,
+          r.summary,
+          r.impact,
+          r.sourceName,
+          r.sourceUrl
+        ].map(v => '"' + String(v || "").replace(/"/g, '""') + '"').join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "cyber-attacks-intelligence-" + new Date().toISOString().slice(0, 10) + ".csv";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    // Event listeners
+    document.querySelectorAll(".scope-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        state.category = tab.getAttribute("data-category");
+        updateScopeTabs();
+        renderIncidents();
+      });
+    });
+
+    document.getElementById("sort-select").addEventListener("change", e => {
+      state.sort = e.target.value;
+      renderIncidents();
+    });
+
+    document.getElementById("filter-priority").addEventListener("change", e => {
+      state.priority = e.target.value;
+      renderIncidents();
+    });
+
+    document.getElementById("filter-sector").addEventListener("change", e => {
+      state.sector = e.target.value;
+      renderIncidents();
+    });
+
+    document.getElementById("search-input").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderIncidents();
+    });
+
+    document.getElementById("btn-reset-filters").addEventListener("click", () => {
+      state.category = "All";
+      state.priority = "All";
+      state.sector = "All";
+      state.search = "";
+      state.sort = "priority-desc";
+      document.getElementById("filter-priority").value = "All";
+      document.getElementById("filter-sector").value = "All";
+      document.getElementById("sort-select").value = "priority-desc";
+      document.getElementById("search-input").value = "";
+      updateScopeTabs();
+      renderIncidents();
+    });
+
+    document.getElementById("btn-export-json").addEventListener("click", exportJSON);
+    document.getElementById("btn-export-csv").addEventListener("click", exportCSV);
+
+    document.getElementById("modal-close-btn").addEventListener("click", closeModal);
+    document.getElementById("modal-close-footer").addEventListener("click", closeModal);
+    document.getElementById("modal-backdrop").addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    // Initial render
+    renderIncidents();
+  </script>
+</body>
+</html>
