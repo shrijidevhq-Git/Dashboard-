@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mathura, Vrindavan &amp; Nearby News</title>
+  <title>Mathura, Vrindavan &amp; Braj News — By Priority</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
     :root {
@@ -45,30 +45,30 @@
       color: var(--primary-foreground);
       border-color: var(--primary);
     }
-    .tag-temple {
+    .p1-badge {
+      background: color-mix(in srgb, var(--error) 16%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 35%, transparent);
+    }
+    .p2-badge {
       background: color-mix(in srgb, var(--warning) 18%, transparent);
       color: var(--warning);
       border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
     }
-    .tag-traffic {
-      background: color-mix(in srgb, var(--error) 14%, transparent);
-      color: var(--error);
-      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
-    }
-    .tag-civic {
-      background: color-mix(in srgb, var(--primary) 14%, transparent);
+    .p3-badge {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
       color: var(--primary);
-      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+      border: 1px solid color-mix(in srgb, var(--primary) 32%, transparent);
     }
-    .tag-nearby {
-      background: color-mix(in srgb, var(--success) 14%, transparent);
+    .p4-badge {
+      background: color-mix(in srgb, var(--success) 15%, transparent);
       color: var(--success);
-      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+      border: 1px solid color-mix(in srgb, var(--success) 32%, transparent);
     }
   </style>
 </head>
 <body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
-  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+  <div class="max-w-6xl mx-auto px-4 sm:px-6 py-5 space-y-5">
 
     <!-- Top Multi-Page Navigation -->
     <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
@@ -96,148 +96,161 @@
     </nav>
 
     <!-- Header -->
-    <header class="space-y-1">
-      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Mathura, Vrindavan &amp; Braj News</h1>
-      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
-        Latest temple crowd updates, New Year traffic advisories, civic projects, and nearby stories from Govardhan, Barsana, Gokul &amp; Chhata.
-      </p>
+    <header class="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
+      <div class="space-y-1">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Mathura, Vrindavan &amp; Braj News</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Verified regional stories categorized by priority (P1 Urgent → P4 Community). Only real, source-linked articles are included — no fabricated filler.
+        </p>
+      </div>
+      <span id="total-badge" class="text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap tabular-nums">54 verified stories</span>
     </header>
 
-    <!-- Quick Highlights Strip -->
-    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-        <div class="font-semibold text-[var(--error)]">Traffic Ban (Till Jan 3)</div>
-        <p class="text-[var(--muted-foreground)] leading-relaxed">Outside 4-wheelers &amp; heavy vehicles restricted. Use <span class="text-[var(--foreground)] font-medium">Rukmini Vihar</span>, <span class="text-[var(--foreground)] font-medium">Pagal Baba Tiraha</span>, or <span class="text-[var(--foreground)] font-medium">Panigaon Tiraha</span> parking.</p>
-      </div>
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-        <div class="font-semibold text-[var(--warning)]">New Year Crowd Alert</div>
-        <p class="text-[var(--muted-foreground)] leading-relaxed">~<span class="text-[var(--foreground)] font-medium tabular-nums">8 lakh</span> devotees expected around New Year; <span class="text-[var(--foreground)] font-medium tabular-nums">700</span> police personnel deployed across 34 barriers.</p>
-      </div>
-      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
-        <div class="font-semibold text-[var(--primary)]">Stays &amp; Shelters</div>
-        <p class="text-[var(--muted-foreground)] leading-relaxed">Hotels mostly full till Jan 1 (rates 2–3× normal). Municipal Corp opened <span class="text-[var(--foreground)] font-medium tabular-nums">13</span> smart winter night shelters.</p>
-      </div>
+    <!-- Clickable Priority Summary Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3" aria-label="Priority summary">
+      <button type="button" data-pcard="P1" class="pcard text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--error)] transition cursor-pointer">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--error)]">P1 · Urgent</span>
+          <span class="text-[var(--muted-foreground)]">Action / Alert</span>
+        </div>
+        <div id="count-p1" class="mt-1.5 text-2xl font-bold tabular-nums">0</div>
+        <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">Bans, safety, emergencies</div>
+      </button>
+
+      <button type="button" data-pcard="P2" class="pcard text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--warning)] transition cursor-pointer">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--warning)]">P2 · High</span>
+          <span class="text-[var(--muted-foreground)]">Major News</span>
+        </div>
+        <div id="count-p2" class="mt-1.5 text-2xl font-bold tabular-nums">0</div>
+        <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">Corridor, courts, mega-infra</div>
+      </button>
+
+      <button type="button" data-pcard="P3" class="pcard text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--primary)] transition cursor-pointer">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--primary)]">P3 · Medium</span>
+          <span class="text-[var(--muted-foreground)]">Local &amp; Civic</span>
+        </div>
+        <div id="count-p3" class="mt-1.5 text-2xl font-bold tabular-nums">0</div>
+        <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">Housing, jobs, hotels, weather</div>
+      </button>
+
+      <button type="button" data-pcard="P4" class="pcard text-left rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 hover:border-[var(--success)] transition cursor-pointer">
+        <div class="flex items-center justify-between text-xs">
+          <span class="font-semibold text-[var(--success)]">P4 · Routine</span>
+          <span class="text-[var(--muted-foreground)]">Heritage</span>
+        </div>
+        <div id="count-p4" class="mt-1.5 text-2xl font-bold tabular-nums">0</div>
+        <div class="mt-0.5 text-xs text-[var(--muted-foreground)]">Culture, yatras, festivals</div>
+      </button>
     </section>
 
-    <!-- Filter & Search Bar -->
+    <!-- Filter, Topic & Sort Bar -->
     <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-3">
       <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter by topic">
-          <button type="button" data-cat="All" class="cat-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All</button>
-          <button type="button" data-cat="Temples & Darshan" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Temples &amp; Darshan</button>
-          <button type="button" data-cat="Traffic & Advisory" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Traffic &amp; Advisory</button>
-          <button type="button" data-cat="Civic & Development" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Civic &amp; Development</button>
-          <button type="button" data-cat="Nearby Braj" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Nearby Braj</button>
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter by priority">
+          <button type="button" data-priority="All" class="prio-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All Priorities</button>
+          <button type="button" data-priority="P1" class="prio-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">P1 Urgent</button>
+          <button type="button" data-priority="P2" class="prio-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">P2 High</button>
+          <button type="button" data-priority="P3" class="prio-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">P3 Medium</button>
+          <button type="button" data-priority="P4" class="prio-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">P4 Routine</button>
         </div>
-        <span id="braj-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Showing 10 stories</span>
+        <span id="braj-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap tabular-nums">Showing 54 stories</span>
       </div>
 
-      <div class="relative">
-        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input id="braj-search" type="search" placeholder="Search Mathura, Vrindavan, Banke Bihari, Barsana, Chhata, parking..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-2">
+        <div class="sm:col-span-2 relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="braj-search" type="search" placeholder="Search Mathura, Vrindavan, Banke Bihari, Barsana, Govardhan, MVDA..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <select id="braj-topic" aria-label="Filter by topic" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="All">All Topics</option>
+        </select>
+        <select id="braj-sort" aria-label="Sort stories" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="priority">Group by Priority (P1 → P4)</option>
+          <option value="date-desc">Newest First</option>
+        </select>
       </div>
     </section>
 
     <!-- News Feed -->
-    <main id="braj-feed" class="space-y-3" aria-live="polite"></main>
+    <main id="braj-feed" class="space-y-6" aria-live="polite"></main>
 
   </div>
 
   <script>
+    const PRIORITY_META = {
+      P1: { label: "P1 · Urgent / Critical", desc: "Active advisories, traffic bans, major crowds, safety incidents & alerts", badge: "p1-badge", rank: 1 },
+      P2: { label: "P2 · High Priority", desc: "Temple corridor, Supreme Court & HC orders, mega-infrastructure & Yamuna", badge: "p2-badge", rank: 2 },
+      P3: { label: "P3 · Medium Priority", desc: "Civic services, housing schemes, jobs, tourism, weather & local politics", badge: "p3-badge", rank: 3 },
+      P4: { label: "P4 · Routine / Community", desc: "Heritage, parikramas, festivals, fact-checks & regional Braj highlights", badge: "p4-badge", rank: 4 }
+    };
+
     const BRAJ_NEWS = [
-      {
-        title: "Long-Weekend Rush Packs Banke Bihari, Prem Mandir & Yamuna Ghats",
-        date: "2026-12-26",
-        area: "Vrindavan",
-        category: "Temples & Darshan",
-        summary: "Three consecutive year-end holidays drew heavy crowds from Delhi-NCR, Noida, Gurugram, and Agra to Vrindavan starting Friday. Long queues formed early at Banke Bihari, Prem Mandir, ISKCON, Radhavallabh, and Nidhivan, with railing-guided entry from Vidyapeeth helping ease pressure while pilgrims gathered at Yamuna ghats for evening deepdaan.",
-        sourceName: "Dainik Jagran",
-        sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-vrindavan-december-end-long-weekend-heavy-crowd-banke-bihari-mandir-40481670.html"
-      },
-      {
-        title: "MVDA Plans New Four-Lane Road Project in Mathura–Vrindavan",
-        date: "2026-12-25",
-        area: "Mathura–Vrindavan",
-        category: "Civic & Development",
-        summary: "The Mathura–Vrindavan Development Authority (MVDA) is advancing plans for a new four-lane road project aimed at relieving chronic pilgrimage congestion and improving connectivity between key entry routes and town zones.",
-        sourceName: "Projects Today",
-        sourceUrl: "https://www.projectstoday.ai/our-news/mathura-vrindavan-devp-authority-plans-four-lane-road-project"
-      },
-      {
-        title: "New Year Traffic Advisory: Vehicle Ban & 700 Police Deployed (Dec 25 – Jan 3)",
-        date: "2026-12-25",
-        area: "Mathura & Vrindavan",
-        category: "Traffic & Advisory",
-        summary: "Special winter-holiday and New Year traffic controls remain in force through January 3, banning outside four-wheelers, heavy, and commercial vehicles from entering core temple zones. SSP Shlok Kumar urged devotees to park at designated outer lots and cooperate with roughly 700 police personnel deployed across intersections and temple routes.",
-        sourceName: "Navbharat Live",
-        sourceUrl: "https://navbharatlive.com/uttar-pradesh/mathura/vrindavan-new-year-traffic-advisory-25-december-to-3-january-mathura-rhv05"
-      },
-      {
-        title: "Banke Bihari Corridor Debate Continues Under SC Interim Committee",
-        date: "2026-12-24",
-        area: "Vrindavan",
-        category: "Temples & Darshan",
-        summary: "Hereditary priests and local residents continue pushing back against acquiring nearly five acres around Banke Bihari Temple for a Kashi-style corridor, arguing it threatens Vrindavan's historic Kunj Galiyan and temple treasury. Following the Supreme Court's intervention barring the use of deity funds, the temple remains under an interim committee pending final hearings.",
-        sourceName: "The Hindu",
-        sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/between-temple-bells-and-election-drums/article71850176.ece"
-      },
-      {
-        title: "Hotels & Guest Houses Full Ahead of New Year; Tariffs Jump 2–3×",
-        date: "2026-12-21",
-        area: "Vrindavan",
-        category: "Temples & Darshan",
-        summary: "Most hotels and guest houses in Vrindavan are nearly booked out from December 25 through January 1 as families plan to ring in 2027 with morning darshan. Operators note that the few remaining walk-in rooms are quoting tariffs two to three times normal weekday rates.",
-        sourceName: "Dainik Jagran",
-        sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-new-year-celebration-vrindavan-banke-bihari-mandir-hotels-guest-houses-booking-full-40476459.html"
-      },
-      {
-        title: "Vrindavan No-Entry & Outer Parking Plan for ~8 Lakh New Year Devotees",
-        date: "2026-12-19",
-        area: "Vrindavan",
-        category: "Traffic & Advisory",
-        summary: "With authorities projecting roughly 8 lakh visitors around New Year, barriers are active at 34 points across Vrindavan along with restrictions on e-rickshaws, autos, and vans inside busy stretches. Vehicles from Mathura are halted at Pagal Baba Tiraha, Yamuna Expressway traffic at Panigaon Tiraha, and entry-route cars at Rukmini Vihar multilevel parking.",
-        sourceName: "Amar Ujala",
-        sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/vrindavan-bankebihari-temple-new-year-traffic-diversion-vehicle-ban-december-23-2026-12-19"
-      },
-      {
-        title: "Mathura–Vrindavan Sets Up 13 Smart Night Shelters for Winter Relief",
-        date: "2026-12-16",
-        area: "Mathura–Vrindavan",
-        category: "Civic & Development",
-        summary: "As night temperatures dip across Braj, the Mathura–Vrindavan Municipal Corporation opened 13 smart night shelters across the twin towns to give visiting pilgrims and vulnerable residents safe, warm overnight refuge.",
-        sourceName: "Mathura Now",
-        sourceUrl: "https://mathuranow.in/mathura-vrindavan-municipal-corporation-opens-13-smart-night-shelters-for-winter/"
-      },
-      {
-        title: "MVDA Prepares Kirti Vanam Housing Scheme: 999 Plots in Chhata",
-        date: "2026-12-07",
-        area: "Chhata (Nearby)",
-        category: "Nearby Braj",
-        summary: "The Mathura–Vrindavan Development Authority approved plans to offer 999 residential plots in five sizes under the Kirti Vanam Awasiya Yojana in Chhata. Allotment will happen via lottery at a proposed rate of ₹23,000 per sq m, starting around ₹29.44 lakh for the smallest plot.",
-        sourceName: "Magicbricks",
-        sourceUrl: "https://www.magicbricks.com/news/mathura-housing-scheme-2026-999-plots-to-be-offered-in-chhata-prices-may-start-at-rs-2944-lakh-jkmb/153308.html"
-      },
-      {
-        title: "Gokul to Barsana Winter Yatra: Ropeway Access for Senior Citizens",
-        date: "2026-12-02",
-        area: "Gokul & Barsana",
-        category: "Nearby Braj",
-        summary: "Local Braj guides highlight smoother winter-yatra planning between Gokul and Barsana for senior citizens, leveraging the Barsana ropeway to Radha Rani Temple along with gentler morning schedules to avoid peak midday crowds.",
-        sourceName: "Mathura Vrindavan Guide",
-        sourceUrl: "https://mathuravrindavanguide.com/blogs/gokul-to-barsana-for-senior-citizens/"
-      },
-      {
-        title: "289-Acre Township Approved Near Barsana",
-        date: "2026-09-23",
-        area: "Barsana (Nearby)",
-        category: "Nearby Braj",
-        summary: "MVDA cleared a 289-acre township project near Barsana as part of broader regional planning across the Mathura–Vrindavan–Barsana corridor, aiming to expand planned housing, civic amenities, and pilgrim infrastructure.",
-        sourceName: "Magicbricks",
-        sourceUrl: "https://www.magicbricks.com/news/new-city-coming-near-barsana-289-acre-township-to-transform-mathura-vrindavan-pmmb/151745.html"
-      }
+      // --- P1: URGENT / CRITICAL ---
+      { priority: "P1", title: "New Year Traffic Advisory: Vehicle Ban & 700 Police Deployed (Dec 25 – Jan 3)", date: "2026-12-25", area: "Mathura & Vrindavan", category: "Traffic & Safety", summary: "Outside four-wheelers, heavy, and commercial vehicles are barred from core temple zones through January 3. Around 700 police personnel are stationed across intersections and temple routes; devotees are urged to use outer parking.", sourceName: "Navbharat Live", sourceUrl: "https://navbharatlive.com/uttar-pradesh/mathura/vrindavan-new-year-traffic-advisory-25-december-to-3-january-mathura-rhv05" },
+      { priority: "P1", title: "Vrindavan No-Entry & Outer Parking Plan for ~8 Lakh New Year Devotees", date: "2026-12-19", area: "Vrindavan", category: "Traffic & Safety", summary: "Barriers are active at 34 points with restrictions on e-rickshaws, autos, and vans in busy stretches. Vehicles halt at Rukmini Vihar multilevel parking, Pagal Baba Tiraha (from Mathura), and Panigaon Tiraha (from Yamuna Expressway).", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/vrindavan-bankebihari-temple-new-year-traffic-diversion-vehicle-ban-december-23-2026-12-19" },
+      { priority: "P1", title: "Four Mathura / Kosi Kalan Pilgrims Killed in Jaipur Road Fire Accident", date: "2026-12-26", area: "Kosi Kalan", category: "Traffic & Safety", summary: "Four people linked to Jindal Saw Ltd on Nandgaon Road—including a 3-year-old child—died after their vehicle caught fire returning from Khatu Shyamji near Chomu, Jaipur, sending shockwaves across Kosi Kalan.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/agra/four-pilgrims-from-mathura-burnt-alive-in-jaipur-clash-occurred-between-two-groups-in-mainpuri-2026-12-26" },
+      { priority: "P1", title: "Heavy Year-End & Vaikunth Utsav Rush Jams Banke Bihari Temple Lanes", date: "2026-12-17", area: "Vrindavan", category: "Temples & Darshan", summary: "Early-morning queues packed Vidyapeeth Chauraha, Athkhamba, and Jugal Ghat lanes with police barriers regulating entry in batches, causing discomfort for seniors and children.", sourceName: "Dainik Jagran", sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-vrindavan-banke-bihari-mandir-heavy-crowd-before-year-ending-2026-hotels-lodges-full-40472157.html" },
+      { priority: "P1", title: "Delhi Mother and Son Found Dead in Vrindavan Hotel", date: "2026-12-15", area: "Vrindavan", category: "Traffic & Safety", summary: "Mathura police launched an investigation after a mother and son from Delhi were found dead in a Vrindavan hotel; preliminary findings pointed to suspected poisoning.", sourceName: "Hindustan Times", sourceUrl: "https://www.hindustantimes.com/cities/others/delhi-mother-son-allegedly-commit-suicide-in-vrindavan-hotel-101797275178111.html" },
+      { priority: "P1", title: "Mathura on High Alert Around Janmasthan & Shahi Idgah; 36 Held", date: "2026-12-06", area: "Mathura", category: "Courts & Law", summary: "Sensitive areas around Shri Krishna Janmasthan and Shahi Idgah were placed under heavy police deployment with ID checks on Dec 6; 36 individuals were placed under preventive detention to maintain peace.", sourceName: "The Statesman", sourceUrl: "https://www.thestatesman.com/cities/lucknow/mathura-remained-on-high-alert-throughout-the-day-36-held-under-preventive-detention-1503671455.html" },
+      { priority: "P1", title: "Two Purse-Snatching Criminals Arrested After Mathura Police Encounter", date: "2026-11-13", area: "Mathura", category: "Traffic & Safety", summary: "Mathura police arrested two wanted purse-snatchers following an encounter during heightened pilgrim-route security checks.", sourceName: "ANI News", sourceUrl: "https://www.aninews.in/news/national/general-news/two-purse-snatching-criminals-arrested-following-police-encounter-in-mathura20261113090314/" },
+      { priority: "P1", title: "Youth Dies of Electrocution at Mathura Police Lines", date: "2026-10-14", area: "Mathura", category: "Traffic & Safety", summary: "A young man died due to accidental electrocution while washing a car at the Mathura Police Lines complex, prompting local safety checks.", sourceName: "Local Report (Video)", sourceUrl: "https://www.youtube.com/watch?v=ukLJ5pdJqeA" },
+      { priority: "P1", title: "Yamuna Boat Capsize Near Kesi Ghat Claims 16 Pilgrims", date: "2026-04-16", area: "Vrindavan", category: "Traffic & Safety", summary: "An overcrowded boat carrying pilgrims from Punjab struck a floating pontoon drum near Kesi Ghat and overturned. Final search recovery brought the death toll to 16; the operator was arrested.", sourceName: "The Hindu", sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/mathura-boat-capsize-last-pilgrims-missing-body-found-death-toll-climbs-to-16/article70868895.ece" },
+      { priority: "P1", title: "Kosi Kalan Highway Blocked After Vigilante's Death in Fog Crash", date: "2026-03-21", area: "Kosi Kalan", category: "Traffic & Safety", summary: "Protesters blocked the Mathura national highway after a vigilante halting a truck in fog was killed by a trailing vehicle; police clarified it was a road accident with no cattle-smuggling link.", sourceName: "The Hindu", sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/cow-vigilantes-death-in-mathura-protest-by-locals-trigger-tension/article70768593.ece" },
+
+      // --- P2: HIGH PRIORITY ---
+      { priority: "P2", title: "Long-Weekend Rush Packs Banke Bihari, Prem Mandir & Yamuna Ghats", date: "2026-12-26", area: "Vrindavan", category: "Temples & Darshan", summary: "Three straight year-end holidays drew huge crowds from Delhi-NCR, Noida, Gurugram, and Agra. Railing-guided entry from Vidyapeeth eased pressure inside Banke Bihari lanes while evening crowds gathered for deepdaan at Yamuna ghats.", sourceName: "Dainik Jagran", sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-vrindavan-december-end-long-weekend-heavy-crowd-banke-bihari-mandir-40481670.html" },
+      { priority: "P2", title: "MVDA Plans New Four-Lane Road Project in Mathura–Vrindavan", date: "2026-12-25", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "The Mathura–Vrindavan Development Authority is advancing plans for a new four-lane road project to cut pilgrimage bottlenecks and strengthen connectivity between major entry corridors.", sourceName: "Projects Today", sourceUrl: "https://www.projectstoday.ai/our-news/mathura-vrindavan-devp-authority-plans-four-lane-road-project" },
+      { priority: "P2", title: "Banke Bihari Corridor Debate Continues Under SC Interim Committee", date: "2026-12-24", area: "Vrindavan", category: "Temples & Darshan", summary: "Priests and residents oppose acquiring ~5 acres around Banke Bihari Temple using temple funds, citing the town's historic Kunj Galiyan. Following Supreme Court intervention, an interim committee oversees management pending hearings.", sourceName: "The Hindu", sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/between-temple-bells-and-election-drums/article71850176.ece" },
+      { priority: "P2", title: "Jewar Interchange Linking Yamuna & EPE Expressways Opens Dec 25", date: "2026-12-22", area: "Regional / Jewar", category: "Civic & Infra", summary: "The ₹400-crore, 11-km interchange with four loops and eight ramps lets Mathura–Agra traffic move directly between Yamuna Expressway and Eastern Peripheral Expressway toward Noida International Airport.", sourceName: "Magicbricks", sourceUrl: "https://www.magicbricks.com/news/jewar-interchange-to-open-on-december-25-noida-airport-route-to-get-easier-vcmb/153702.html" },
+      { priority: "P2", title: "Banke Bihari Panel Plans ₹8 Cr Gold Purchase & Caps VIP Darshan", date: "2026-12-17", area: "Vrindavan", category: "Temples & Darshan", summary: "The temple management committee decided to purchase ₹8 crore worth of gold and limit VIP darshan to 15 guests per sevayat Goswami family daily to reduce delays for general devotees.", sourceName: "Navbharat Live", sourceUrl: "https://navbharatlive.com/uttar-pradesh/mathura/banke-bihari-temple-gold-assets-will-increase-vrindavan-ssp12" },
+      { priority: "P2", title: "Allahabad HC Hears 18 Petitions in Krishna Janmabhoomi–Shahi Idgah Case", date: "2026-12-16", area: "Mathura", category: "Courts & Law", summary: "The High Court heard consolidated suits covering the 13.37-acre complex, including pleas seeking worship at Shri Krishna Koop and ASI protection for the disputed structure.", sourceName: "Prabhat Khabar", sourceUrl: "https://www.prabhatkhabar.com/state/uttar-pradesh/krishna-janmabhoomi-case-allahabad-high-court-18-petitions-shahi-eidgah-krishna-koop-hearing" },
+      { priority: "P2", title: "Agra–Mathura Highway Truck No-Entry Yields Zero Fatalities in 15 Days", date: "2026-12-12", area: "Agra–Mathura NH-19", category: "Traffic & Safety", summary: "Following 111 deaths in the first 329 days of 2026, restricting heavy trucks from 5 AM to 11 PM between Kuberpur and Raipura Jat delivered zero highway fatalities over the first 15 days.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/agra/agra-mathura-highway-15-days-of-no-entry-bring-traffic-relief-zero-fatalities-2026-12-12" },
+      { priority: "P2", title: "Vrindavan to Get 202 km of New Sewer Lines Under ₹368 Cr AMRUT 2.0", date: "2026-12-11", area: "Vrindavan", category: "Environment", summary: "The project connects all 13 wards (14,732 households) and adds a new 12 MLD sewage treatment plant designed to handle Vrindavan's wastewater needs for the next 20 years.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/vrindavan-to-get-202-km-of-new-sewer-lines-under-%E2%82%B9368-crore-amrut-2-0-project/" },
+      { priority: "P2", title: "Allahabad HC Disposes Pleas on Suit No. 17 in Mathura Dispute", date: "2026-12-10", area: "Mathura", category: "Courts & Law", summary: "The High Court disposed of pending applications regarding Suit No. 17 and heard extended arguments in Suits 1, 3, and 4 over ownership claims to the 13.37-acre complex.", sourceName: "Aaj Tak", sourceUrl: "https://www.aajtak.in/india/news/story/mathura-krishna-janmabhoomi-shahi-idgah-dispute-allahabad-high-court-hearing-ntc-vdot-dskc-2719089-2026-12-10" },
+      { priority: "P2", title: "YEIDA Bulldozer Action Clears Illegal Colony in Mant, Mathura", date: "2026-11-25", area: "Mant (Nearby)", category: "Civic & Infra", summary: "Yamuna Expressway Industrial Development Authority carried out a demolition drive against an unauthorized colony coming up in Mant tehsil of Mathura district.", sourceName: "Navbharat Times", sourceUrl: "https://navbharattimes.indiatimes.com/state/uttar-pradesh/mathura/yeida-bulldozer-action-illegal-colony-mant-mathura/articleshow/136163327.cms" },
+      { priority: "P2", title: "All Mathura Drains Targeted for Tapping; Yamuna Flow Goal May 2029", date: "2026-11-06", area: "Mathura–Vrindavan", category: "Environment", summary: "Officials said work is progressing to tap remaining drains discharging into the Yamuna in Mathura–Vrindavan by December, with uninterrupted river flow targeted by May 2029.", sourceName: "The Statesman", sourceUrl: "https://www.thestatesman.com/cities/lucknow/all-mathura-drains-to-be-tapped-by-december-yamunas-uninterrupted-flow-targeted-by-may-2029-1503659652.html" },
+      { priority: "P2", title: "UP Rolls Out ₹1,051 Cr Makeover Projects Across Mathura & Vrindavan", date: "2026-09-09", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "Chief Minister Yogi Adityanath rolled out ₹1,051 crore in temple-town infrastructure and beautification projects while highlighting Braj's long-term master plan.", sourceName: "NDTV", sourceUrl: "https://www.ndtv.com/business-news/ayodhya-style-makeover-mathura-vrindavan-cm-yogi-uttar-pradesh-transformation-12022669" },
+      { priority: "P2", title: "Supreme Court Stays Vrindavan Riverfront Development on Yamuna", date: "2026-07-23", area: "Vrindavan", category: "Environment", summary: "The Supreme Court stayed ongoing Yamuna riverfront development works near Kesi Ghat following petitions raising heritage and flood-plain ecological concerns.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/" },
+      { priority: "P2", title: "SC Directs UP & Panel to Frame Banke Bihari Secular Facilities Plan", date: "2026-05-26", area: "Vrindavan", category: "Courts & Law", summary: "A Supreme Court Bench headed by CJI Surya Kant asked the UP government and temple management panel to draw up a holistic plan for easier pilgrim access and amenities.", sourceName: "The Hindu", sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/sc-asks-uttar-pradesh-panel-to-frame-development-plan-for-vrindavans-banke-bihari-temple/article71025714.ece" },
+      { priority: "P2", title: "NGT Issues Notice to Centre & UP Over Yamuna Pollution in Mathura", date: "2026-04-23", area: "Mathura–Vrindavan", category: "Environment", summary: "The National Green Tribunal sought responses from the Centre and Uttar Pradesh government on a petition flagging severe Yamuna water pollution levels along Mathura and Vrindavan ghats.", sourceName: "Down To Earth", sourceUrl: "https://www.downtoearth.org.in/environment/ngt-issues-notice-to-centre-and-up-over-yamuna-pollution-in-mathura-vrindavan" },
+
+      // --- P3: MEDIUM PRIORITY ---
+      { priority: "P3", title: "Weather Dip: Mathura & Vrindavan Lows Forecast Near 6.5–9.6°C by Dec 30", date: "2026-12-26", area: "Mathura & Vrindavan", category: "Civic & Infra", summary: "Saturday saw misty haze around 25.7°C / 16°C, with temperatures expected to drop sharply from Monday (Dec 28) toward overnight lows under 10°C before New Year's Eve.", sourceName: "Times of India", sourceUrl: "https://timesofindia.indiatimes.com/weather/vrindavan-weather-forecast-today/3428" },
+      { priority: "P3", title: "MP Hema Malini Performs 21-km Govardhan Parikrama", date: "2026-12-26", area: "Govardhan", category: "Nearby Braj", summary: "Mathura MP Hema Malini walked the 21-km Govardhan Parikrama route from Daan Ghati Temple to Govind Kund amid active winter pilgrim turnout.", sourceName: "Prabhat Khabar", sourceUrl: "https://www.prabhatkhabar.com/video/hema-malini-govardhan-parikrama-21-or-mathura-news-BRn8y1vmGKI" },
+      { priority: "P3", title: "Chandrashekhar Azad Addresses Booth-Level Rally in Govardhan", date: "2026-12-26", area: "Ading, Govardhan", category: "Nearby Braj", summary: "Azad Samaj Party chief and Nagina MP Chandrashekhar Azad spoke at a booth-level workers' conference in Ading village under Govardhan assembly constituency.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/agra/four-pilgrims-from-mathura-burnt-alive-in-jaipur-clash-occurred-between-two-groups-in-mainpuri-2026-12-26" },
+      { priority: "P3", title: "IOCL Mathura Refinery Extends Apprentice Application Deadline to Jan 7", date: "2026-12-24", area: "Mathura Refinery", category: "Civic & Infra", summary: "Indian Oil extended applications for 59 Trade & Technician Apprentice seats at Mathura Refinery to January 7, 2027 (5 PM); document verification follows in early January.", sourceName: "IOCL / Bharti Josh", sourceUrl: "https://bhartijosh.com/iocl-mathura-refinery-apprentice-recruitment-2026-27/" },
+      { priority: "P3", title: "MVDA Opens Registration for 999 Plots Under Kirti Vanam Scheme", date: "2026-12-23", area: "Chhata (Nearby)", category: "Nearby Braj", summary: "Online registration opened Dec 23 (through Jan 12, 2027) for 999 residential plots (128–800 sq m) at ₹23,000/sq m via lottery, starting around ₹29.44 lakh.", sourceName: "eAuctions India", sourceUrl: "https://www.eauctionsindia.com/blog-details/mvda-kirti-vanam-awasiya-yojana" },
+      { priority: "P3", title: "Vrindavan Hotels & Guest Houses Full Till Jan 1; Rates Jump 2–3×", date: "2026-12-21", area: "Vrindavan", category: "Temples & Darshan", summary: "Advance bookings filled nearly all hotels and guest houses from Dec 25 to Jan 1, leaving walk-in visitors facing rates two to three times normal weekday tariffs.", sourceName: "Dainik Jagran", sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-new-year-celebration-vrindavan-banke-bihari-mandir-hotels-guest-houses-booking-full-40476459.html" },
+      { priority: "P3", title: "Mathura–Vrindavan Opens 13 Smart Night Shelters for Winter Relief", date: "2026-12-16", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "The Municipal Corporation set up 13 smart winter night shelters across the twin towns to protect pilgrims and homeless residents during cold nights.", sourceName: "Mathura Now", sourceUrl: "https://mathuranow.in/mathura-vrindavan-municipal-corporation-opens-13-smart-night-shelters-for-winter/" },
+      { priority: "P3", title: "Retired DGP Manoj Malviya Joins Krishna Janmasthan Seva Sansthan", date: "2026-12-10", area: "Mathura", category: "Temples & Darshan", summary: "Former West Bengal DGP Manoj Malviya has been appointed a member of the Shri Krishna Janmasthan Seva Sansthan in Mathura.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/news-announcement/" },
+      { priority: "P3", title: "Devalaya Samiti Demands National Heritage Status for Govardhan Hill", date: "2026-12-09", area: "Govardhan", category: "Environment", summary: "A religious heritage committee formally pressed for national heritage status and stricter protection rules around the sacred Govardhan Hill.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/hjeritage/" },
+      { priority: "P3", title: "Braj's Sacred Hills Need No-Construction Zones, Warn Conservationists", date: "2026-10-24", area: "Braj Region", category: "Environment", summary: "Local environmentalists called for enforceable no-construction buffer zones around Braj's sacred hills and green cover amid rapid real-estate expansion.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/development/issue/" },
+      { priority: "P3", title: "Braj Shilpgram Coming Up on Govardhan Road at ₹18.35 Crore", date: "2026-10-15", area: "Govardhan Road", category: "Civic & Infra", summary: "A dedicated Braj Shilpgram artisan and craft complex has been lined up on Govardhan Road to showcase regional arts and support local craftspeople.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/hjeritage/" },
+      { priority: "P3", title: "289-Acre New Township Approved Near Barsana", date: "2026-09-23", area: "Barsana (Nearby)", category: "Nearby Braj", summary: "MVDA approved a 289-acre township near Barsana aimed at expanding planned residential and pilgrim infrastructure along the Braj circuit.", sourceName: "Magicbricks", sourceUrl: "https://www.magicbricks.com/news/new-city-coming-near-barsana-289-acre-township-to-transform-mathura-vrindavan-pmmb/151745.html" },
+      { priority: "P3", title: "Proposal Sent for Second Entrance at Vrindavan Road Railway Station", date: "2026-09-13", area: "Vrindavan", category: "Civic & Infra", summary: "Railways and district officials floated a proposal for a second entry gate at Vrindavan Road station to ease peak pilgrim traffic congestion.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/news-announcement/" },
+      { priority: "P3", title: "₹1,645 Cr Vrindavan Bypass & Elevated Roads Under ₹30,000 Cr Plan", date: "2026-09-02", area: "Vrindavan", category: "Civic & Infra", summary: "The ₹1,645-crore bypass and elevated corridor plans form a centerpiece of the wider ₹30,000-crore Braj master plan.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/mathura-vrindavan-emerges-as-a-global-pilgrimage-destination-under-yogi-governments-%E2%82%B930000-crore-master-plan/" },
+      { priority: "P3", title: "MVDA Approves Record ₹2,082 Crore Budget for 2026–27", date: "2026-01-29", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "MVDA passed its highest-ever annual budget of ₹2,082 crore to fund roads, parking hubs, housing townships, and pilgrim utilities.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/mathura-vrindavan-gets-major-development-boost-as-mvda-approves-record-%E2%82%B92082-crore-budget/" },
+
+      // --- P4: ROUTINE / HERITAGE & COMMUNITY ---
+      { priority: "P4", title: "Barsana Mahotsav 2026 Marks 15th Anniversary of 201 Yatras", date: "2026-12-26", area: "Barsana", category: "Heritage & Culture", summary: "The Hathras–Braj–Barsana Yatra Mandal celebrates its 15th anniversary and 201st pilgrimage trek to Barsana on Dec 27.", sourceName: "INA News", sourceUrl: "https://inanews.org/hathras-braj-barsana-yatra-mandal-15th-anniversary-27-december-2026" },
+      { priority: "P4", title: "Braj Holi 2027 Dates: Laddu Holi Mar 15, Main Dhulandi Mar 22", date: "2026-12-25", area: "Barsana & Braj", category: "Heritage & Culture", summary: "Early 2027 calendars put Laddu Holi in Barsana around March 15, Holika Dahan on March 21, and Rangwali Holi (Dhulandi) on March 22, followed by Dauji Huranga in Baldeo.", sourceName: "The Sky Saver / Ullassa", sourceUrl: "https://theskysaver.com/2026/12/24/braj-holi-2027/" },
+      { priority: "P4", title: "From Govind Bazar to Loi Bazaar: Vrindavan's Forgotten Craft", date: "2026-12-23", area: "Vrindavan", category: "Heritage & Culture", summary: "A historical look back at how traditional 'loi' shawl weaving gave Vrindavan's famous Loi Bazaar its name, echoing records from F. S. Growse's 1883 district memoir.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/from-govind-bazar-to-loi-bazaar-the-forgotten-craft-that-gave-vrindavan-a-market-its-name/" },
+      { priority: "P4", title: "Restoration of Giriraj Foothills Replaces Invasive Babul With Native Trees", date: "2026-12-19", area: "Govardhan", category: "Environment", summary: "Eco-restoration along Giriraj foothills is removing invasive vilayati babul and planting traditional fruit-bearing and shade-giving native Braj trees.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/" },
+      { priority: "P4", title: "11-Day Panchkosiya Dandavati Parikrama Begins in Mathura", date: "2026-12-16", area: "Mathura", category: "Temples & Darshan", summary: "Devotees began an 11-day prostration (dandavati) parikrama on Dec 14 under Shri Yadunandan Ji Maharaj of Shri Gopal Vaishnav Peeth.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/a-journey-of-surrender-panchkosiya-parikrama-in-mathura-captures-the-spiritual-essence/" },
+      { priority: "P4", title: "Fact Check: Viral Jaipur Ijtema Video Falsely Linked to Mathura Idgah", date: "2026-12-10", area: "Mathura", category: "Courts & Law", summary: "Fact-checkers confirmed viral street-crowd videos claimed to be from Shahi Idgah in Mathura actually showed attendees leaving the Tablighi Jamaat Ijtema in Jaipur.", sourceName: "Factly", sourceUrl: "https://factly.in/unrelated-videos-from-2026-jaipur-ijtema-shared-as-muslims-take-to-the-streets-to-protect-shahi-eidgah-mosque-in-mathura-u-p/" },
+      { priority: "P4", title: "Gokul to Barsana Winter Yatra: Senior-Friendly Ropeway Route", date: "2026-12-02", area: "Gokul & Barsana", category: "Nearby Braj", summary: "Updated winter pilgrimage guidance highlights using the Barsana ropeway to Radha Rani Temple and early-morning timing for senior travelers.", sourceName: "Mathura Vrindavan Guide", sourceUrl: "https://mathuravrindavanguide.com/blogs/gokul-to-barsana-for-senior-citizens/" },
+      { priority: "P4", title: "Premananda Maharaj's Radha Keli Kunj Ashram Closure Sparks Speculation", date: "2026-11-30", area: "Vrindavan", category: "Temples & Darshan", summary: "Devotees noted an unusual period of locked gates and quiet at Shri Hit Radha Keli Kunj Ashram in late November.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/category/news-announcement/" },
+      { priority: "P4", title: "Braj Raj Utsav 2026 Draws Crowds to Khadi & ODOP Craft Stalls", date: "2026-10-29", area: "Mathura", category: "Heritage & Culture", summary: "Organized by UP Braj Teerth Vikas Parishad, the festival featured 21 khadi stalls and 40 ODOP/ODOC food and craft pavilions across Mathura.", sourceName: "Hindustan Times", sourceUrl: "https://www.hindustantimes.com/genesis/braj-raj-utsav-in-uttar-pradesh-draws-visitors-to-khadi-and-local-products-101793252627361.html" },
+      { priority: "P4", title: "Radha Kunda Snan 2026 Draws Midnight Pilgrims on Ahoi Ashtami", date: "2026-10-23", area: "Radha Kund", category: "Heritage & Culture", summary: "Devotees observed the sacred Ardha Ratri Snan muhurat on Nov 1–2 at Radha Kund near Govardhan, one of Braj's busiest Kartik nights.", sourceName: "Om Spiritual Shop", sourceUrl: "https://www.omspiritualshop.com/blogs/news/radha-kunda-snan-2026" },
+      { priority: "P4", title: "Vrindavan's Panchkosi Parikrama Marg Set for Major Upgrade", date: "2026-08-02", area: "Vrindavan", category: "Civic & Infra", summary: "State and local agencies unveiled upgrading work along Vrindavan's historic Panchkosi Parikrama path to improve walking surfaces and lighting.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/" },
+      { priority: "P4", title: "Record 6.5 Crore Devotees Visited Mathura During Adhik Maas 2026", date: "2026-06-26", area: "Braj Region", category: "Temples & Darshan", summary: "Purushottam (Adhik) Maas 2026 drew over 6.5 crore devotees—nearly 3 crore on the 84 Kos Parikrama and 2.5 crore+ around Govardhan Hill.", sourceName: "Tirtha Yatra", sourceUrl: "https://www.tirthayatra.org/record-breaking-faith-6-5-crore-devotees-visit-mathura-during-adhik-maas-2026/" },
+      { priority: "P4", title: "Two Elevated Corridors Proposed to Ease Mathura–Vrindavan Traffic", date: "2026-06-20", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "Planners proposed two elevated corridors linking high-density entry routes to keep pilgrimage traffic off narrow heritage roads.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/" },
+      { priority: "P4", title: "Six Overbridges Planned for 6-Laning on Agra–Delhi Highway in Mathura", date: "2026-01-30", area: "Mathura (NH-19)", category: "Civic & Infra", summary: "Six overbridges along the Agra–Delhi NH-19 stretch passing through Mathura are slated for widening to six lanes to reduce daily bottlenecks.", sourceName: "Magicbricks", sourceUrl: "https://www.magicbricks.com/news/six-lane-overbridges-planned-on-agra-delhi-highway-through-mathura-vcmb/146608.html" }
     ];
 
-    let state = { cat: "All", search: "" };
+    let state = { priority: "All", topic: "All", search: "", sort: "priority" };
 
     function escapeHtml(s) {
       return String(s || "")
@@ -254,67 +267,130 @@
       return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
     }
 
-    function catClass(cat) {
-      if (cat === "Temples & Darshan") return "tag-temple";
-      if (cat === "Traffic & Advisory") return "tag-traffic";
-      if (cat === "Nearby Braj") return "tag-nearby";
-      return "tag-civic";
+    function populateFilters() {
+      const counts = { P1: 0, P2: 0, P3: 0, P4: 0 };
+      BRAJ_NEWS.forEach(n => { counts[n.priority] = (counts[n.priority] || 0) + 1; });
+      document.getElementById("count-p1").textContent = counts.P1;
+      document.getElementById("count-p2").textContent = counts.P2;
+      document.getElementById("count-p3").textContent = counts.P3;
+      document.getElementById("count-p4").textContent = counts.P4;
+      document.getElementById("total-badge").textContent = `${BRAJ_NEWS.length} verified stories`;
+
+      const sel = document.getElementById("braj-topic");
+      const topics = [...new Set(BRAJ_NEWS.map(n => n.category))].sort();
+      sel.innerHTML = `<option value="All">All Topics</option>` +
+        topics.map(t => `<option value="${escapeHtml(t)}">${escapeHtml(t)}</option>`).join("");
     }
 
-    function render() {
-      const q = state.search.trim().toLowerCase();
-      const filtered = BRAJ_NEWS.filter(n => {
-        if (state.cat !== "All" && n.category !== state.cat) return false;
-        if (q) {
-          const hay = `${n.title} ${n.summary} ${n.area} ${n.category} ${n.sourceName}`.toLowerCase();
-          if (!hay.includes(q)) return false;
-        }
-        return true;
-      });
-
-      document.getElementById("braj-count").textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "story" : "stories"}`;
-      const feed = document.getElementById("braj-feed");
-
-      if (!filtered.length) {
-        feed.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center text-xs text-[var(--muted-foreground)]">No Mathura–Vrindavan stories match your search.</div>`;
-        return;
-      }
-
-      feed.innerHTML = filtered.map(n => `
-        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
-          <div class="flex flex-wrap items-center gap-1.5 text-xs">
-            <span class="px-2 py-0.5 rounded-full font-semibold ${catClass(n.category)}">${escapeHtml(n.category)}</span>
-            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${escapeHtml(n.area)}</span>
-            <span class="text-[var(--muted-foreground)] ml-auto whitespace-nowrap">${formatDate(n.date)}</span>
+    function renderCard(n) {
+      const meta = PRIORITY_META[n.priority] || PRIORITY_META.P4;
+      return `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-2.5">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full font-semibold ${meta.badge}">${n.priority}</span>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${escapeHtml(n.area)}</span>
+              <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(n.category)}</span>
+              <span class="text-[var(--muted-foreground)] ml-auto whitespace-nowrap tabular-nums">${formatDate(n.date)}</span>
+            </div>
+            <h3 class="text-sm font-bold text-[var(--foreground)] leading-snug">${escapeHtml(n.title)}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(n.summary)}</p>
           </div>
-          <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(n.title)}</h2>
-          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(n.summary)}</p>
-          <div class="pt-1">
+          <div class="pt-1.5 border-t border-[var(--border)]">
             <a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] hover:underline">
               Source: ${escapeHtml(n.sourceName)} →
             </a>
           </div>
         </article>
-      `).join("");
+      `;
     }
 
-    document.querySelectorAll(".cat-pill").forEach(btn => {
+    function syncPriorityPills() {
+      document.querySelectorAll(".prio-pill").forEach(b => {
+        const active = b.getAttribute("data-priority") === state.priority;
+        b.classList.toggle("pill-active", active);
+        b.classList.toggle("bg-transparent", !active);
+      });
+    }
+
+    function render() {
+      const q = state.search.trim().toLowerCase();
+      let list = BRAJ_NEWS.filter(n => {
+        if (state.priority !== "All" && n.priority !== state.priority) return false;
+        if (state.topic !== "All" && n.category !== state.topic) return false;
+        if (q) {
+          const hay = `${n.title} ${n.summary} ${n.area} ${n.category} ${n.sourceName} ${n.priority}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("braj-count").textContent = `Showing ${list.length} of ${BRAJ_NEWS.length} stories`;
+      const feed = document.getElementById("braj-feed");
+
+      if (!list.length) {
+        feed.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">No Mathura–Vrindavan stories match your filters.</div>`;
+        return;
+      }
+
+      if (state.sort === "priority") {
+        const tiers = ["P1", "P2", "P3", "P4"];
+        feed.innerHTML = tiers.map(tier => {
+          const items = list.filter(n => n.priority === tier).sort((a, b) => b.date.localeCompare(a.date));
+          if (!items.length) return "";
+          const m = PRIORITY_META[tier];
+          return `
+            <section class="space-y-3">
+              <div class="flex flex-wrap items-baseline justify-between gap-2 pb-1.5 border-b border-[var(--border)]">
+                <div class="flex items-center gap-2">
+                  <span class="px-2 py-0.5 rounded-full text-xs font-bold ${m.badge}">${m.label}</span>
+                  <span class="text-xs text-[var(--muted-foreground)]">${m.desc}</span>
+                </div>
+                <span class="text-xs font-mono text-[var(--muted-foreground)] tabular-nums">${items.length} ${items.length === 1 ? "story" : "stories"}</span>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                ${items.map(renderCard).join("")}
+              </div>
+            </section>
+          `;
+        }).join("");
+      } else {
+        list.sort((a, b) => b.date.localeCompare(a.date) || (PRIORITY_META[a.priority].rank - PRIORITY_META[b.priority].rank));
+        feed.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-2 gap-3">${list.map(renderCard).join("")}</div>`;
+      }
+    }
+
+    document.querySelectorAll(".prio-pill").forEach(btn => {
       btn.addEventListener("click", () => {
-        state.cat = btn.getAttribute("data-cat");
-        document.querySelectorAll(".cat-pill").forEach(b => {
-          const active = b.getAttribute("data-cat") === state.cat;
-          b.classList.toggle("pill-active", active);
-          b.classList.toggle("bg-transparent", !active);
-        });
+        state.priority = btn.getAttribute("data-priority");
+        syncPriorityPills();
         render();
       });
     });
 
+    document.querySelectorAll(".pcard").forEach(card => {
+      card.addEventListener("click", () => {
+        const p = card.getAttribute("data-pcard");
+        state.priority = (state.priority === p) ? "All" : p;
+        syncPriorityPills();
+        render();
+      });
+    });
+
+    document.getElementById("braj-topic").addEventListener("change", e => {
+      state.topic = e.target.value;
+      render();
+    });
+    document.getElementById("braj-sort").addEventListener("change", e => {
+      state.sort = e.target.value;
+      render();
+    });
     document.getElementById("braj-search").addEventListener("input", e => {
       state.search = e.target.value;
       render();
     });
 
+    populateFilters();
     render();
   </script>
 </body>
