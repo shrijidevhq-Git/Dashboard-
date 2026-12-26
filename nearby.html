@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nearby Scams (100 km) — ScamWatch</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .dist-badge {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .dist-far {
+      background: color-mix(in srgb, var(--muted-foreground) 12%, transparent);
+      color: var(--muted-foreground);
+      border: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Multi-Page Navigation -->
+    <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="index.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          ScamWatch
+        </a>
+        <a href="nearby.html" aria-current="page" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+          Nearby (100 km)
+        </a>
+        <a href="metals.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Gold &amp; Silver
+        </a>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+        Updated Dec 26, 2026
+      </span>
+    </nav>
+
+    <!-- Header -->
+    <header class="space-y-1">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Nearby Scams &amp; Fraud Stories</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+        Pick your city or use your device location to view summarized fraud reports within roughly a 100 km radius.
+      </p>
+    </header>
+
+    <!-- Location & Radius Control Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 space-y-3">
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+        <label class="block text-xs sm:col-span-2">
+          <span class="font-medium text-[var(--muted-foreground)] block mb-1">Choose your city (or use GPS)</span>
+          <select id="city-select" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]"></select>
+        </label>
+        <button id="btn-locate" type="button" class="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 transition cursor-pointer">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>
+            <circle cx="12" cy="12" r="7"/>
+          </svg>
+          Use My Location
+        </button>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pt-2 border-t border-[var(--border)] text-xs">
+        <label class="flex items-center gap-3 flex-1">
+          <span class="text-[var(--muted-foreground)] whitespace-nowrap">Radius</span>
+          <input id="radius-slider" type="range" min="25" max="250" step="25" value="100" class="flex-1 accent-[var(--primary)]" />
+          <span id="radius-label" class="font-mono font-semibold tabular-nums text-[var(--foreground)] w-16 text-right">100 km</span>
+        </label>
+        <span id="location-status" class="text-[var(--muted-foreground)] text-xs sm:text-right"></span>
+      </div>
+    </section>
+
+    <!-- Results Container -->
+    <main id="nearby-container" class="space-y-3" aria-live="polite"></main>
+
+    <p class="text-xs text-[var(--muted-foreground)] pt-1">
+      Note: Distances are straight-line estimates from city coordinates. Your GPS location stays strictly in your browser and is never uploaded.
+    </p>
+
+  </div>
+
+  <script>
+    const CITIES = [
+      { id: "mumbai", label: "Mumbai, Maharashtra", lat: 19.0760, lon: 72.8777 },
+      { id: "pune", label: "Pune, Maharashtra", lat: 18.5204, lon: 73.8567 },
+      { id: "delhi", label: "Delhi NCR (New Delhi)", lat: 28.6139, lon: 77.2090 },
+      { id: "gurugram", label: "Gurugram, Haryana", lat: 28.4595, lon: 77.0266 },
+      { id: "hyderabad", label: "Hyderabad, Telangana", lat: 17.3850, lon: 78.4867 },
+      { id: "mangaluru", label: "Mangaluru / Dakshina Kannada, KA", lat: 12.9141, lon: 74.8560 },
+      { id: "bengaluru", label: "Bengaluru, Karnataka", lat: 12.9716, lon: 77.5946 },
+      { id: "chennai", label: "Chennai, Tamil Nadu", lat: 13.0827, lon: 80.2707 },
+      { id: "kolkata", label: "Kolkata, West Bengal", lat: 22.5726, lon: 88.3639 },
+      { id: "rajkot", label: "Rajkot, Gujarat", lat: 22.3039, lon: 70.8022 },
+      { id: "ahmedabad", label: "Ahmedabad, Gujarat", lat: 23.0225, lon: 72.5714 },
+      { id: "rishikesh", label: "Rishikesh / Dehradun, Uttarakhand", lat: 30.0869, lon: 78.2676 },
+      { id: "jaipur", label: "Jaipur, Rajasthan", lat: 26.9124, lon: 75.7873 },
+      { id: "lucknow", label: "Lucknow, Uttar Pradesh", lat: 26.8467, lon: 80.9462 }
+    ];
+
+    const LOCAL_SCAMS = [
+      {
+        title: "Mule Account Cyber Fraud Network Busted in Rishikesh",
+        date: "2026-12-26",
+        city: "Rishikesh, Uttarakhand",
+        lat: 30.0869,
+        lon: 78.2676,
+        story: "Police in Rishikesh arrested a 20-year-old suspect after uncovering a cyber fraud network operating through rented mule bank accounts. Officers recovered 88 passbooks used to funnel stolen money from online scams across multiple states.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/uttarakhand/cyber-fraud-network-using-mule-accounts-busted-in-rishikesh-one-held-with-88-passbooks/article71859652.ece"
+      },
+      {
+        title: "Hyderabad Cybercrime Losses Cross ₹161 Crore in 2026",
+        date: "2026-12-26",
+        city: "Hyderabad, Telangana",
+        lat: 17.3850,
+        lon: 78.4867,
+        story: "Even though total registered cybercrime cases in Hyderabad dropped by 62% to 888 through December 10, victims still lost more than ₹161 crore overall. High-value investment traps and impersonation scams continue to drive the biggest losses.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/telangana/hyderabad-cybercrime-cases-fall-62-but-losses-still-cross-161-crore/article71859574.ece"
+      },
+      {
+        title: "Bank of Maharashtra ₹92-Crore Cyber Fraud Probe in Pune",
+        date: "2026-12-25",
+        city: "Pune, Maharashtra",
+        lat: 18.5204,
+        lon: 73.8567,
+        story: "Pune police questioned around 30 people while investigating a ₹92-crore cyber fraud case linked to Bank of Maharashtra. Investigators are tracing money trails and examining nearly 60,000 bank accounts across states, including IP leads in Bihar.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/maharashtra/bank-of-maharashtra-cyber-fraud-pune-police-question-30-people-examine-around-60000-accounts/article71855975.ece"
+      },
+      {
+        title: "Interstate Digital Arrest Network Linked to ₹129.8 Crore Busted in Mumbai",
+        date: "2026-12-24",
+        city: "Mumbai, Maharashtra",
+        lat: 19.0760,
+        lon: 72.8777,
+        story: "Mumbai Police arrested four suspects tied to an interstate cyber fraud and digital arrest syndicate linked to ₹129.80 crore in reported losses nationwide. The probe uncovered organized mule-account pipelines moving funds rapidly after fake police threats.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/cities/mumbai/mumbai-police-bust-interstate-cyber-fraud-network-linked-to-12980-crore-in-losses-four-arrested/article71849627.ece"
+      },
+      {
+        title: "61 Arrested Across 9 States in ₹80-Crore Hyderabad Fraud Network",
+        date: "2026-12-11",
+        city: "Hyderabad, Telangana",
+        lat: 17.3850,
+        lon: 78.4867,
+        story: "Hyderabad cybercrime police arrested 61 people across nine states connected to an ₹80-crore fraud ring. The syndicate ran multiple schemes simultaneously—including digital arrest threats, fake insurance pitches, and government impersonation calls.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/telangana/hyderabad-cybercrime-police-arrest-61-persons-across-nine-states-in-80-crore-fraud-network/article71803623.ece"
+      },
+      {
+        title: "Delhi–Bihar Inter-State Cyber Fraud Syndicate Busted (10 Arrested)",
+        date: "2026-12-10",
+        city: "New Delhi",
+        lat: 28.6139,
+        lon: 77.2090,
+        story: "Delhi Police dismantled an inter-state cybercrime syndicate operating between Delhi and Bihar, arresting 10 suspects. The group surfaced after technical analysis of linked complaints tracing coordinated online scams and cash-out accounts.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/cities/Delhi/inter-state-cyber-fraud-syndicate-busted-in-delhi-bihar-10-arrested/article71798999.ece"
+      },
+      {
+        title: "Bank Account Sold for ₹4,000 Used in ₹2.4-Crore Gurugram Fraud",
+        date: "2026-12-05",
+        city: "Gurugram, Haryana",
+        lat: 28.4595,
+        lon: 77.0266,
+        story: "Investigators in Gurugram traced a ₹2.4-crore digital arrest fraud to a mule bank account that had been sold for just ₹4,000. The case shows how scammers buy everyday bank accounts to hide the final destination of extorted money.",
+        sourceName: "Economic Times",
+        sourceUrl: "https://economictimes.indiatimes.com/topic/digital-arrest-scam"
+      },
+      {
+        title: "Fake Data Protection Board Call Costs Mumbai Senior ₹9.65 Lakh",
+        date: "2026-12-04",
+        city: "Charkop, Mumbai",
+        lat: 19.2087,
+        lon: 72.8282,
+        story: "A 70-year-old resident in Charkop lost ₹9.65 lakh after scammers impersonating the Data Protection Board of India, ATS, RBI, and SEBI claimed a SIM card in his name was tied to terror funding. The real Board has no arrest power and never demands money.",
+        sourceName: "DPDP Act India / FPJ",
+        sourceUrl: "https://dpdpactindia.in/news/data-protection-board-impersonation-scam-mumbai/"
+      },
+      {
+        title: "70-Year-Old Pune Resident Loses ₹2.10 Crore in Double Scam",
+        date: "2026-11-28",
+        city: "Pune, Maharashtra",
+        lat: 18.5204,
+        lon: 73.8567,
+        story: "In a November 2026 case reported in Pune, a 70-year-old man was allegedly cheated out of ₹2.10 crore through a layered attack that started with a fake investment scheme and escalated into a terrifying digital arrest threat.",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html"
+      },
+      {
+        title: "Farmer in Dakshina Kannada Loses ₹1.31 Crore to Fake ATS Call",
+        date: "2026-11-20",
+        city: "Dakshina Kannada, Karnataka",
+        lat: 12.9141,
+        lon: 74.8560,
+        story: "Fraudsters posing as Mumbai Police and the Anti-Terrorism Squad falsely accused a 62-year-old farmer in Dakshina Kannada of terror links. Pressured into proving his innocence, he transferred ₹1.31 crore via RTGS.",
+        sourceName: "Business Standard",
+        sourceUrl: "https://www.business-standard.com/finance/personal-finance/cyber-fraud-in-2026-new-tricks-rising-losses-and-lessons-for-2027-126122500468_1.html"
+      },
+      {
+        title: "Retired Employee & Daughter Duped of ₹29.17 Lakh in Hyderabad",
+        date: "2026-10-18",
+        city: "Hyderabad, Telangana",
+        lat: 17.3850,
+        lon: 78.4867,
+        story: "Hyderabad Cyber Crime Police arrested two suspects for cheating a 63-year-old retired employee and his daughter of ₹29.17 lakh via a digital arrest threat. Police later linked the same suspects to 16 similar cases across India.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/telangana/two-arrested-for-duping-man-daughter-of-2917-lakh-in-digital-arrest-scam-police-identify-links-to-16-cases-across-india/article71599691.ece"
+      },
+      {
+        title: "72-Year-Old Hyderabad Woman Loses ₹2.2 Crore Over Fake Warrants",
+        date: "2026-10-14",
+        city: "Hyderabad, Telangana",
+        lat: 17.3850,
+        lon: 78.4867,
+        story: "A 72-year-old woman in Hyderabad transferred ₹2.2 crore after scammers sent forged arrest warrants on WhatsApp and threatened immediate detention unless she moved her savings for 'verification.'",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/cities/Hyderabad/72-year-old-hyderabad-woman-loses-22-crore-in-digital-arrest-scam/article71583330.ece"
+      },
+      {
+        title: "CBI Arrests Digital Arrest Fraud Suspect in Rajkot",
+        date: "2026-07-02",
+        city: "Rajkot, Gujarat",
+        lat: 22.3039,
+        lon: 70.8022,
+        story: "The Central Bureau of Investigation arrested a Karnal-based accused in Rajkot as part of an ongoing probe into organized digital arrest cyber fraud gangs targeting citizens across state lines.",
+        sourceName: "PIB / CBI",
+        sourceUrl: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2280197"
+      },
+      {
+        title: "CBI Arrests Two in Chennai Over Digital Arrest Scam Ring",
+        date: "2026-06-25",
+        city: "Chennai, Tamil Nadu",
+        lat: 13.0827,
+        lon: 80.2707,
+        story: "Following coordinated searches at more than 80 locations nationwide, the CBI arrested a suspect in Chennai linked to a large-scale digital arrest impersonation and money-laundering network.",
+        sourceName: "NewsOnAir / CBI",
+        sourceUrl: "https://newsonair.gov.in/cbi-arrests-two-in-digital-arrest-scam-conducts-searches-at-over-80-locations/"
+      },
+      {
+        title: "CBI Arrests Suspect in Kolkata After 80-Location Cyber Raids",
+        date: "2026-06-25",
+        city: "Kolkata, West Bengal",
+        lat: 22.5726,
+        lon: 88.3639,
+        story: "In the same nationwide crackdown covering over 80 sites, CBI officials apprehended an accused in Kolkata tied to a syndicate running fake law-enforcement video calls to extort victims.",
+        sourceName: "NewsOnAir / CBI",
+        sourceUrl: "https://newsonair.gov.in/cbi-arrests-two-in-digital-arrest-scam-conducts-searches-at-over-80-locations/"
+      }
+    ];
+
+    let activePos = { lat: CITIES[0].lat, lon: CITIES[0].lon, label: CITIES[0].label, isGps: false };
+    let radiusKm = 100;
+
+    function haversineKm(lat1, lon1, lat2, lon2) {
+      const R = 6371;
+      const toRad = deg => (deg * Math.PI) / 180;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function renderCard(s, inRange) {
+      const distText = s.dist < 1 ? "< 1 km away" : `${Math.round(s.dist).toLocaleString("en-IN")} km away`;
+      return `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2 ${inRange ? "" : "opacity-85"}">
+          <div class="flex flex-wrap items-start justify-between gap-2">
+            <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(s.title)}</h2>
+            <span class="shrink-0 px-2 py-0.5 rounded-full text-xs font-medium tabular-nums ${inRange ? "dist-badge" : "dist-far"}">${distText}</span>
+          </div>
+          <div class="text-xs text-[var(--muted-foreground)]">${formatDate(s.date)} · ${escapeHtml(s.city)}</div>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(s.story)}</p>
+          <div class="pt-1">
+            <a href="${escapeHtml(s.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] hover:underline">
+              Source: ${escapeHtml(s.sourceName)} →
+            </a>
+          </div>
+        </article>
+      `;
+    }
+
+    function render() {
+      const enriched = LOCAL_SCAMS
+        .map(s => ({ ...s, dist: haversineKm(activePos.lat, activePos.lon, s.lat, s.lon) }))
+        .sort((a, b) => a.dist - b.dist || b.date.localeCompare(a.date));
+
+      const within = enriched.filter(s => s.dist <= radiusKm);
+      const container = document.getElementById("nearby-container");
+      const status = document.getElementById("location-status");
+
+      status.textContent = `${activePos.isGps ? "GPS" : activePos.label} · ${within.length} within ${radiusKm} km`;
+
+      if (within.length > 0) {
+        container.innerHTML = within.map(s => renderCard(s, true)).join("");
+      } else {
+        const nearest = enriched.slice(0, 5);
+        container.innerHTML = `
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 text-xs text-[var(--muted-foreground)]">
+            No city-specific stories in our current feed fall within <strong class="text-[var(--foreground)]">${radiusKm} km</strong> of <strong class="text-[var(--foreground)]">${escapeHtml(activePos.label)}</strong>. Try widening the radius slider — below are the nearest recent reports in India:
+          </div>
+          ${nearest.map(s => renderCard(s, false)).join("")}
+        `;
+      }
+    }
+
+    // Populate city selector
+    const sel = document.getElementById("city-select");
+    sel.innerHTML = CITIES.map(c => `<option value="${c.id}">${escapeHtml(c.label)}</option>`).join("");
+    sel.addEventListener("change", () => {
+      const city = CITIES.find(c => c.id === sel.value);
+      if (city) {
+        activePos = { lat: city.lat, lon: city.lon, label: city.label, isGps: false };
+        render();
+      }
+    });
+
+    // Radius slider
+    const slider = document.getElementById("radius-slider");
+    const rLabel = document.getElementById("radius-label");
+    slider.addEventListener("input", () => {
+      radiusKm = Number(slider.value);
+      rLabel.textContent = `${radiusKm} km`;
+      render();
+    });
+
+    // Geolocation
+    document.getElementById("btn-locate").addEventListener("click", () => {
+      const status = document.getElementById("location-status");
+      if (!navigator.geolocation) {
+        status.textContent = "Geolocation not supported — please pick a city.";
+        return;
+      }
+      status.textContent = "Requesting your location...";
+      navigator.geolocation.getCurrentPosition(
+        pos => {
+          activePos = {
+            lat: pos.coords.latitude,
+            lon: pos.coords.longitude,
+            label: `Your location (${pos.coords.latitude.toFixed(2)}°, ${pos.coords.longitude.toFixed(2)}°)`,
+            isGps: true
+          };
+          render();
+        },
+        () => {
+          status.textContent = "Location access denied — select a city from the dropdown.";
+        },
+        { timeout: 10000 }
+      );
+    });
+
+    render();
+  </script>
+</body>
+</html>
