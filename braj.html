@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mathura, Vrindavan &amp; Nearby News</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tag-temple {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 35%, transparent);
+    }
+    .tag-traffic {
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+      color: var(--error);
+      border: 1px solid color-mix(in srgb, var(--error) 30%, transparent);
+    }
+    .tag-civic {
+      background: color-mix(in srgb, var(--primary) 14%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 30%, transparent);
+    }
+    .tag-nearby {
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+      color: var(--success);
+      border: 1px solid color-mix(in srgb, var(--success) 30%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Multi-Page Navigation -->
+    <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="index.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          ScamWatch
+        </a>
+        <a href="nearby.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Nearby (100 km)
+        </a>
+        <a href="metals.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          Gold &amp; Silver
+        </a>
+        <a href="braj.html" aria-current="page" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+          Mathura–Vrindavan
+        </a>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+        Updated Dec 26, 2026
+      </span>
+    </nav>
+
+    <!-- Header -->
+    <header class="space-y-1">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Mathura, Vrindavan &amp; Braj News</h1>
+      <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+        Latest temple crowd updates, New Year traffic advisories, civic projects, and nearby stories from Govardhan, Barsana, Gokul &amp; Chhata.
+      </p>
+    </header>
+
+    <!-- Quick Highlights Strip -->
+    <section class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
+        <div class="font-semibold text-[var(--error)]">Traffic Ban (Till Jan 3)</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">Outside 4-wheelers &amp; heavy vehicles restricted. Use <span class="text-[var(--foreground)] font-medium">Rukmini Vihar</span>, <span class="text-[var(--foreground)] font-medium">Pagal Baba Tiraha</span>, or <span class="text-[var(--foreground)] font-medium">Panigaon Tiraha</span> parking.</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
+        <div class="font-semibold text-[var(--warning)]">New Year Crowd Alert</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">~<span class="text-[var(--foreground)] font-medium tabular-nums">8 lakh</span> devotees expected around New Year; <span class="text-[var(--foreground)] font-medium tabular-nums">700</span> police personnel deployed across 34 barriers.</p>
+      </div>
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3.5 space-y-1">
+        <div class="font-semibold text-[var(--primary)]">Stays &amp; Shelters</div>
+        <p class="text-[var(--muted-foreground)] leading-relaxed">Hotels mostly full till Jan 1 (rates 2–3× normal). Municipal Corp opened <span class="text-[var(--foreground)] font-medium tabular-nums">13</span> smart winter night shelters.</p>
+      </div>
+    </section>
+
+    <!-- Filter & Search Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter by topic">
+          <button type="button" data-cat="All" class="cat-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All</button>
+          <button type="button" data-cat="Temples & Darshan" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Temples &amp; Darshan</button>
+          <button type="button" data-cat="Traffic & Advisory" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Traffic &amp; Advisory</button>
+          <button type="button" data-cat="Civic & Development" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Civic &amp; Development</button>
+          <button type="button" data-cat="Nearby Braj" class="cat-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Nearby Braj</button>
+        </div>
+        <span id="braj-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Showing 10 stories</span>
+      </div>
+
+      <div class="relative">
+        <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input id="braj-search" type="search" placeholder="Search Mathura, Vrindavan, Banke Bihari, Barsana, Chhata, parking..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+      </div>
+    </section>
+
+    <!-- News Feed -->
+    <main id="braj-feed" class="space-y-3" aria-live="polite"></main>
+
+  </div>
+
+  <script>
+    const BRAJ_NEWS = [
+      {
+        title: "Long-Weekend Rush Packs Banke Bihari, Prem Mandir & Yamuna Ghats",
+        date: "2026-12-26",
+        area: "Vrindavan",
+        category: "Temples & Darshan",
+        summary: "Three consecutive year-end holidays drew heavy crowds from Delhi-NCR, Noida, Gurugram, and Agra to Vrindavan starting Friday. Long queues formed early at Banke Bihari, Prem Mandir, ISKCON, Radhavallabh, and Nidhivan, with railing-guided entry from Vidyapeeth helping ease pressure while pilgrims gathered at Yamuna ghats for evening deepdaan.",
+        sourceName: "Dainik Jagran",
+        sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-vrindavan-december-end-long-weekend-heavy-crowd-banke-bihari-mandir-40481670.html"
+      },
+      {
+        title: "MVDA Plans New Four-Lane Road Project in Mathura–Vrindavan",
+        date: "2026-12-25",
+        area: "Mathura–Vrindavan",
+        category: "Civic & Development",
+        summary: "The Mathura–Vrindavan Development Authority (MVDA) is advancing plans for a new four-lane road project aimed at relieving chronic pilgrimage congestion and improving connectivity between key entry routes and town zones.",
+        sourceName: "Projects Today",
+        sourceUrl: "https://www.projectstoday.ai/our-news/mathura-vrindavan-devp-authority-plans-four-lane-road-project"
+      },
+      {
+        title: "New Year Traffic Advisory: Vehicle Ban & 700 Police Deployed (Dec 25 – Jan 3)",
+        date: "2026-12-25",
+        area: "Mathura & Vrindavan",
+        category: "Traffic & Advisory",
+        summary: "Special winter-holiday and New Year traffic controls remain in force through January 3, banning outside four-wheelers, heavy, and commercial vehicles from entering core temple zones. SSP Shlok Kumar urged devotees to park at designated outer lots and cooperate with roughly 700 police personnel deployed across intersections and temple routes.",
+        sourceName: "Navbharat Live",
+        sourceUrl: "https://navbharatlive.com/uttar-pradesh/mathura/vrindavan-new-year-traffic-advisory-25-december-to-3-january-mathura-rhv05"
+      },
+      {
+        title: "Banke Bihari Corridor Debate Continues Under SC Interim Committee",
+        date: "2026-12-24",
+        area: "Vrindavan",
+        category: "Temples & Darshan",
+        summary: "Hereditary priests and local residents continue pushing back against acquiring nearly five acres around Banke Bihari Temple for a Kashi-style corridor, arguing it threatens Vrindavan's historic Kunj Galiyan and temple treasury. Following the Supreme Court's intervention barring the use of deity funds, the temple remains under an interim committee pending final hearings.",
+        sourceName: "The Hindu",
+        sourceUrl: "https://www.thehindu.com/news/national/uttar-pradesh/between-temple-bells-and-election-drums/article71850176.ece"
+      },
+      {
+        title: "Hotels & Guest Houses Full Ahead of New Year; Tariffs Jump 2–3×",
+        date: "2026-12-21",
+        area: "Vrindavan",
+        category: "Temples & Darshan",
+        summary: "Most hotels and guest houses in Vrindavan are nearly booked out from December 25 through January 1 as families plan to ring in 2027 with morning darshan. Operators note that the few remaining walk-in rooms are quoting tariffs two to three times normal weekday rates.",
+        sourceName: "Dainik Jagran",
+        sourceUrl: "https://www.jagran.com/uttar-pradesh/mathura-new-year-celebration-vrindavan-banke-bihari-mandir-hotels-guest-houses-booking-full-40476459.html"
+      },
+      {
+        title: "Vrindavan No-Entry & Outer Parking Plan for ~8 Lakh New Year Devotees",
+        date: "2026-12-19",
+        area: "Vrindavan",
+        category: "Traffic & Advisory",
+        summary: "With authorities projecting roughly 8 lakh visitors around New Year, barriers are active at 34 points across Vrindavan along with restrictions on e-rickshaws, autos, and vans inside busy stretches. Vehicles from Mathura are halted at Pagal Baba Tiraha, Yamuna Expressway traffic at Panigaon Tiraha, and entry-route cars at Rukmini Vihar multilevel parking.",
+        sourceName: "Amar Ujala",
+        sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/vrindavan-bankebihari-temple-new-year-traffic-diversion-vehicle-ban-december-23-2026-12-19"
+      },
+      {
+        title: "Mathura–Vrindavan Sets Up 13 Smart Night Shelters for Winter Relief",
+        date: "2026-12-16",
+        area: "Mathura–Vrindavan",
+        category: "Civic & Development",
+        summary: "As night temperatures dip across Braj, the Mathura–Vrindavan Municipal Corporation opened 13 smart night shelters across the twin towns to give visiting pilgrims and vulnerable residents safe, warm overnight refuge.",
+        sourceName: "Mathura Now",
+        sourceUrl: "https://mathuranow.in/mathura-vrindavan-municipal-corporation-opens-13-smart-night-shelters-for-winter/"
+      },
+      {
+        title: "MVDA Prepares Kirti Vanam Housing Scheme: 999 Plots in Chhata",
+        date: "2026-12-07",
+        area: "Chhata (Nearby)",
+        category: "Nearby Braj",
+        summary: "The Mathura–Vrindavan Development Authority approved plans to offer 999 residential plots in five sizes under the Kirti Vanam Awasiya Yojana in Chhata. Allotment will happen via lottery at a proposed rate of ₹23,000 per sq m, starting around ₹29.44 lakh for the smallest plot.",
+        sourceName: "Magicbricks",
+        sourceUrl: "https://www.magicbricks.com/news/mathura-housing-scheme-2026-999-plots-to-be-offered-in-chhata-prices-may-start-at-rs-2944-lakh-jkmb/153308.html"
+      },
+      {
+        title: "Gokul to Barsana Winter Yatra: Ropeway Access for Senior Citizens",
+        date: "2026-12-02",
+        area: "Gokul & Barsana",
+        category: "Nearby Braj",
+        summary: "Local Braj guides highlight smoother winter-yatra planning between Gokul and Barsana for senior citizens, leveraging the Barsana ropeway to Radha Rani Temple along with gentler morning schedules to avoid peak midday crowds.",
+        sourceName: "Mathura Vrindavan Guide",
+        sourceUrl: "https://mathuravrindavanguide.com/blogs/gokul-to-barsana-for-senior-citizens/"
+      },
+      {
+        title: "289-Acre Township Approved Near Barsana",
+        date: "2026-09-23",
+        area: "Barsana (Nearby)",
+        category: "Nearby Braj",
+        summary: "MVDA cleared a 289-acre township project near Barsana as part of broader regional planning across the Mathura–Vrindavan–Barsana corridor, aiming to expand planned housing, civic amenities, and pilgrim infrastructure.",
+        sourceName: "Magicbricks",
+        sourceUrl: "https://www.magicbricks.com/news/new-city-coming-near-barsana-289-acre-township-to-transform-mathura-vrindavan-pmmb/151745.html"
+      }
+    ];
+
+    let state = { cat: "All", search: "" };
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function catClass(cat) {
+      if (cat === "Temples & Darshan") return "tag-temple";
+      if (cat === "Traffic & Advisory") return "tag-traffic";
+      if (cat === "Nearby Braj") return "tag-nearby";
+      return "tag-civic";
+    }
+
+    function render() {
+      const q = state.search.trim().toLowerCase();
+      const filtered = BRAJ_NEWS.filter(n => {
+        if (state.cat !== "All" && n.category !== state.cat) return false;
+        if (q) {
+          const hay = `${n.title} ${n.summary} ${n.area} ${n.category} ${n.sourceName}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById("braj-count").textContent = `Showing ${filtered.length} ${filtered.length === 1 ? "story" : "stories"}`;
+      const feed = document.getElementById("braj-feed");
+
+      if (!filtered.length) {
+        feed.innerHTML = `<div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-6 text-center text-xs text-[var(--muted-foreground)]">No Mathura–Vrindavan stories match your search.</div>`;
+        return;
+      }
+
+      feed.innerHTML = filtered.map(n => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 sm:p-5 space-y-2">
+          <div class="flex flex-wrap items-center gap-1.5 text-xs">
+            <span class="px-2 py-0.5 rounded-full font-semibold ${catClass(n.category)}">${escapeHtml(n.category)}</span>
+            <span class="px-2 py-0.5 rounded-full border border-[var(--border)] bg-[var(--background)] text-[var(--muted-foreground)]">${escapeHtml(n.area)}</span>
+            <span class="text-[var(--muted-foreground)] ml-auto whitespace-nowrap">${formatDate(n.date)}</span>
+          </div>
+          <h2 class="text-sm sm:text-base font-bold text-[var(--foreground)] leading-snug">${escapeHtml(n.title)}</h2>
+          <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(n.summary)}</p>
+          <div class="pt-1">
+            <a href="${escapeHtml(n.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="text-xs font-medium text-[var(--link)] hover:underline">
+              Source: ${escapeHtml(n.sourceName)} →
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    document.querySelectorAll(".cat-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.cat = btn.getAttribute("data-cat");
+        document.querySelectorAll(".cat-pill").forEach(b => {
+          const active = b.getAttribute("data-cat") === state.cat;
+          b.classList.toggle("pill-active", active);
+          b.classList.toggle("bg-transparent", !active);
+        });
+        render();
+      });
+    });
+
+    document.getElementById("braj-search").addEventListener("input", e => {
+      state.search = e.target.value;
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>
