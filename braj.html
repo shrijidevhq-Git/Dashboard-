@@ -94,7 +94,7 @@
       </div>
       <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-        Updated Dec 26, 2026, 11:59 PM IST
+        Updated Dec 27, 2026, 12:35 AM IST
       </span>
     </nav>
 
@@ -106,7 +106,7 @@
           Verified regional stories categorized by priority (P1 Urgent → P4 Community). Only real, source-linked articles are included — no fabricated filler.
         </p>
       </div>
-      <span id="total-badge" class="text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap tabular-nums">55 verified stories</span>
+      <span id="total-badge" class="text-xs font-medium text-[var(--muted-foreground)] whitespace-nowrap tabular-nums">57 verified stories</span>
     </header>
 
     <!-- Clickable Priority Summary Cards -->
@@ -191,6 +191,7 @@
 
     const BRAJ_NEWS = [
       // --- P1: URGENT / CRITICAL ---
+      { priority: "P1", title: "Tension in Chhata as Ambedkar Statue Found Damaged; Police Force Deployed", date: "2026-12-26", area: "Chhata (Nearby)", category: "Traffic & Safety", summary: "Tension arose in Chhata after a statue of Dr. B.R. Ambedkar was discovered damaged. Senior administrative and police officials rushed to the scene with heavy police reinforcements to maintain order, pacify agitated locals, and initiate a probe into the culprits.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/statue-of-dr-ambedkar-found-toppled-in-chhata-in-mathura-2026-12-26" },
       { priority: "P1", title: "New Year Traffic Advisory: Vehicle Ban & 700 Police Deployed (Dec 25 – Jan 3)", date: "2026-12-25", area: "Mathura & Vrindavan", category: "Traffic & Safety", summary: "Outside four-wheelers, heavy, and commercial vehicles are barred from core temple zones through January 3. Around 700 police personnel are stationed across intersections and temple routes; devotees are urged to use outer parking.", sourceName: "Navbharat Live", sourceUrl: "https://navbharatlive.com/uttar-pradesh/mathura/vrindavan-new-year-traffic-advisory-25-december-to-3-january-mathura-rhv05" },
       { priority: "P1", title: "Vrindavan No-Entry & Outer Parking Plan for ~8 Lakh New Year Devotees", date: "2026-12-19", area: "Vrindavan", category: "Traffic & Safety", summary: "Barriers are active at 34 points with restrictions on e-rickshaws, autos, and vans in busy stretches. Vehicles halt at Rukmini Vihar multilevel parking, Pagal Baba Tiraha (from Mathura), and Panigaon Tiraha (from Yamuna Expressway).", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/vrindavan-bankebihari-temple-new-year-traffic-diversion-vehicle-ban-december-23-2026-12-19" },
       { priority: "P1", title: "Four Mathura / Kosi Kalan Pilgrims Killed in Jaipur Road Fire Accident", date: "2026-12-26", area: "Kosi Kalan", category: "Traffic & Safety", summary: "Four people linked to Jindal Saw Ltd on Nandgaon Road—including a 3-year-old child—died after their vehicle caught fire returning from Khatu Shyamji near Chomu, Jaipur, sending shockwaves across Kosi Kalan.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/agra/four-pilgrims-from-mathura-burnt-alive-in-jaipur-clash-occurred-between-two-groups-in-mainpuri-2026-12-26" },
@@ -238,6 +239,7 @@
       { priority: "P3", title: "MVDA Approves Record ₹2,082 Crore Budget for 2026–27", date: "2026-01-29", area: "Mathura–Vrindavan", category: "Civic & Infra", summary: "MVDA passed its highest-ever annual budget of ₹2,082 crore to fund roads, parking hubs, housing townships, and pilgrim utilities.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/mathura-vrindavan-gets-major-development-boost-as-mvda-approves-record-%E2%82%B92082-crore-budget/" },
 
       // --- P4: ROUTINE / HERITAGE & COMMUNITY ---
+      { priority: "P4", title: "Nationwide 'Itihas Yatras' Planned for Shri Krishna Janmabhoomi Awareness", date: "2026-12-26", area: "Mathura", category: "Heritage & Culture", summary: "Religious organisations announced a nationwide awareness initiative dubbed 'Itihas Yatras' starting from Mathura to highlight the cultural history and heritage of Shri Krishna Janmabhoomi across Indian cities.", sourceName: "Amar Ujala", sourceUrl: "https://www.amarujala.com/uttar-pradesh/mathura/itiahas-yatra-will-organise-for-shri-krishna-janmabhoomi-in-across-country-2026-12-26" },
       { priority: "P4", title: "Barsana Mahotsav 2026 Marks 15th Anniversary of 201 Yatras", date: "2026-12-26", area: "Barsana", category: "Heritage & Culture", summary: "The Hathras–Braj–Barsana Yatra Mandal celebrates its 15th anniversary and 201st pilgrimage trek to Barsana on Dec 27.", sourceName: "INA News", sourceUrl: "https://inanews.org/hathras-braj-barsana-yatra-mandal-15th-anniversary-27-december-2026" },
       { priority: "P4", title: "Braj Holi 2027 Dates: Laddu Holi Mar 15, Main Dhulandi Mar 22", date: "2026-12-25", area: "Barsana & Braj", category: "Heritage & Culture", summary: "Early 2027 calendars put Laddu Holi in Barsana around March 15, Holika Dahan on March 21, and Rangwali Holi (Dhulandi) on March 22, followed by Dauji Huranga in Baldeo.", sourceName: "The Sky Saver / Ullassa", sourceUrl: "https://theskysaver.com/2026/12/24/braj-holi-2027/" },
       { priority: "P4", title: "From Govind Bazar to Loi Bazaar: Vrindavan's Forgotten Craft", date: "2026-12-23", area: "Vrindavan", category: "Heritage & Culture", summary: "A historical look back at how traditional 'loi' shawl weaving gave Vrindavan's famous Loi Bazaar its name, echoing records from F. S. Growse's 1883 district memoir.", sourceName: "Vrindavan Today", sourceUrl: "https://vrindavantoday.in/from-govind-bazar-to-loi-bazaar-the-forgotten-craft-that-gave-vrindavan-a-market-its-name/" },
