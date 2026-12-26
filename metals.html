@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Gold &amp; Silver News — Bullion Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --placeholder: #64748b;
+      --primary: #3b82f6;
+      --primary-foreground: #ffffff;
+      --link: #60a5fa;
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --error: #ef4444;
+      --chart-1: #3b82f6;
+      --chart-2: #ef4444;
+      --chart-3: #f59e0b;
+      --chart-4: #10b981;
+      --chart-5: #8b5cf6;
+      --chart-6: #ec4899;
+    }
+    @media (prefers-color-scheme: light) {
+      :root {
+        --background: #f8fafc;
+        --card: #ffffff;
+        --border: #e2e8f0;
+        --foreground: #0f172a;
+        --muted-foreground: #475569;
+        --placeholder: #94a3b8;
+        --primary: #2563eb;
+        --primary-foreground: #ffffff;
+        --link: #2563eb;
+        --success: #16a34a;
+        --warning: #d97706;
+        --error: #dc2626;
+      }
+    }
+    body { font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .pill-active {
+      background: var(--primary);
+      color: var(--primary-foreground);
+      border-color: var(--primary);
+    }
+    .tag-gold {
+      background: color-mix(in srgb, var(--warning) 18%, transparent);
+      color: var(--warning);
+      border: 1px solid color-mix(in srgb, var(--warning) 40%, transparent);
+    }
+    .tag-silver {
+      background: color-mix(in srgb, var(--muted-foreground) 16%, transparent);
+      color: var(--foreground);
+      border: 1px solid color-mix(in srgb, var(--muted-foreground) 35%, transparent);
+    }
+    .tag-both {
+      background: color-mix(in srgb, var(--primary) 15%, transparent);
+      color: var(--primary);
+      border: 1px solid color-mix(in srgb, var(--primary) 35%, transparent);
+    }
+    .sent-bullish {
+      color: var(--success);
+      background: color-mix(in srgb, var(--success) 14%, transparent);
+    }
+    .sent-bearish {
+      color: var(--error);
+      background: color-mix(in srgb, var(--error) 14%, transparent);
+    }
+    .sent-neutral {
+      color: var(--muted-foreground);
+      background: color-mix(in srgb, var(--muted-foreground) 14%, transparent);
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Top Multi-Page Navigation -->
+    <nav class="flex items-center justify-between gap-3 pb-3 border-b border-[var(--border)] text-xs" aria-label="Dashboard navigation">
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <a href="index.html" class="whitespace-nowrap px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] transition font-medium">
+          ScamWatch
+        </a>
+        <a href="metals.html" aria-current="page" class="whitespace-nowrap px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] font-semibold">
+          Gold &amp; Silver
+        </a>
+      </div>
+      <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
+        <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
+        Updated Dec 26, 2026
+      </span>
+    </nav>
+
+    <!-- Header -->
+    <header class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div class="space-y-1">
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-8 h-8 rounded-lg shrink-0" style="background: color-mix(in srgb, var(--warning) 20%, transparent); color: var(--warning);">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="12 2 19 8 16 20 8 20 5 8 12 2"/>
+              <line x1="5" y1="8" x2="19" y2="8"/>
+            </svg>
+          </span>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-tight">Gold &amp; Silver Market News</h1>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)]">
+          Indicative India retail &amp; MCX bullion rates, global XAU/XAG spot benchmarks, and verified late-December 2026 market news.
+        </p>
+      </div>
+      <button id="btn-export-news" type="button" class="self-start sm:self-auto inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)] hover:opacity-85 transition cursor-pointer">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export News CSV
+      </button>
+    </header>
+
+    <!-- Rate KPI Cards -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>24K Gold (Delhi / 10g)</span>
+          <span class="px-1.5 py-0.5 rounded tag-gold font-medium">24K</span>
+        </div>
+        <div class="mt-1.5 text-2xl font-bold tabular-nums">₹1,27,410</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Mumbai &amp; Kolkata: ₹1,27,260</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>22K Gold (Delhi / 10g)</span>
+          <span class="px-1.5 py-0.5 rounded tag-gold font-medium">22K</span>
+        </div>
+        <div class="mt-1.5 text-2xl font-bold tabular-nums">₹1,16,800</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Tanishq: ₹11,610/g · Malabar: ₹11,665/g</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>999 Silver (Retail / kg)</span>
+          <span class="px-1.5 py-0.5 rounded tag-silver font-medium">Ag</span>
+        </div>
+        <div class="mt-1.5 text-2xl font-bold tabular-nums">₹1,65,000</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">MCX Futures: ₹1,50,210 / kg</div>
+      </div>
+
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+        <div class="flex items-center justify-between text-xs text-[var(--muted-foreground)]">
+          <span>Global Spot (XAU / XAG)</span>
+          <span class="px-1.5 py-0.5 rounded tag-both font-medium">USD</span>
+        </div>
+        <div class="mt-1.5 text-2xl font-bold tabular-nums">$3,637</div>
+        <div class="mt-1 text-xs text-[var(--muted-foreground)]">Gold / oz · Silver testing $40–$42.4/oz</div>
+      </div>
+    </section>
+
+    <!-- Chart + City Rates Row -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+      <!-- 8-Day Gold Price Trend Chart -->
+      <div class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 min-w-0">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="text-sm font-semibold">Delhi 24K Gold — Last 8 Days (₹ / 10g)</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Dec 19 – Dec 26, 2026 indicative retail trend (Groww / market close)</p>
+          </div>
+          <span id="trend-delta" class="text-xs font-mono font-medium px-2 py-0.5 rounded-full sent-neutral tabular-nums">-₹220 (-0.17%)</span>
+        </div>
+        <div id="gold-trend-chart" class="w-full overflow-x-auto"></div>
+      </div>
+
+      <!-- City & Jeweller Indicative Rates -->
+      <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 min-w-0">
+        <h2 class="text-sm font-semibold">Indicative India Rates</h2>
+        <p class="text-xs text-[var(--muted-foreground)] mb-3">Per 10g (Gold) / Per kg (Silver) — Dec 26, 2026</p>
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-[var(--border)] text-[var(--muted-foreground)] text-left">
+                <th class="py-1.5 pr-2 font-semibold">City / Ref</th>
+                <th class="py-1.5 px-2 font-semibold text-right">24K</th>
+                <th class="py-1.5 pl-2 font-semibold text-right">22K</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border)] tabular-nums">
+              <tr>
+                <td class="py-2 pr-2 font-medium">Delhi</td>
+                <td class="py-2 px-2 text-right">₹1,27,410</td>
+                <td class="py-2 pl-2 text-right">₹1,16,800</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">Mumbai</td>
+                <td class="py-2 px-2 text-right">₹1,27,260</td>
+                <td class="py-2 pl-2 text-right">₹1,16,650</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">Kolkata</td>
+                <td class="py-2 px-2 text-right">₹1,27,260</td>
+                <td class="py-2 pl-2 text-right">₹1,16,650</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">MCX (Feb '27)</td>
+                <td class="py-2 px-2 text-right">₹1,25,400</td>
+                <td class="py-2 pl-2 text-right text-[var(--muted-foreground)]">—</td>
+              </tr>
+              <tr>
+                <td class="py-2 pr-2 font-medium">Tanishq (10g eq.)</td>
+                <td class="py-2 px-2 text-right text-[var(--muted-foreground)]">—</td>
+                <td class="py-2 pl-2 text-right">₹1,16,100</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)]">
+          18K Gold: Delhi <span class="text-[var(--foreground)] font-medium tabular-nums">₹95,590</span> · Mumbai <span class="text-[var(--foreground)] font-medium tabular-nums">₹95,440</span> / 10g
+        </div>
+      </div>
+    </section>
+
+    <!-- News Filter Bar -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-3 sm:p-4 space-y-3">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5" role="tablist" aria-label="Filter by metal">
+          <button type="button" data-metal="All" class="metal-pill pill-active whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] transition cursor-pointer">All Metals</button>
+          <button type="button" data-metal="Gold" class="metal-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Gold</button>
+          <button type="button" data-metal="Silver" class="metal-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Silver</button>
+          <button type="button" data-metal="Gold & Silver" class="metal-pill whitespace-nowrap px-3 py-1 rounded-full text-xs font-medium border border-[var(--border)] bg-transparent text-[var(--foreground)] hover:opacity-80 transition cursor-pointer">Gold &amp; Silver</button>
+        </div>
+        <span id="news-count" class="text-xs text-[var(--muted-foreground)] whitespace-nowrap">Showing 8 articles</span>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+        <div class="sm:col-span-2 relative">
+          <svg class="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--muted-foreground)]" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input id="news-search" type="search" placeholder="Search headlines, Fed outlook, MCX, support levels..." class="w-full pl-9 pr-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] placeholder:text-[var(--placeholder)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]" />
+        </div>
+        <select id="news-sentiment" aria-label="Filter by market tone" class="w-full px-3 py-2 rounded-lg text-xs border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)] focus:outline-none focus:ring-2 focus:ring-[var(--primary)]">
+          <option value="All">All Market Tones</option>
+          <option value="Bullish">Bullish / Support</option>
+          <option value="Bearish">Bearish / Pressure</option>
+          <option value="Neutral">Neutral / Analysis</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- News Grid -->
+    <section id="news-grid" aria-live="polite" class="grid grid-cols-1 md:grid-cols-2 gap-3"></section>
+
+    <!-- Key Drivers Footer -->
+    <section class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4">
+      <h2 class="text-sm font-semibold mb-2">Key Factors Moving Bullion Into 2027</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[var(--muted-foreground)]">
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-[var(--foreground)] mb-1">US Fed &amp; Dollar</div>
+          Core PCE near 3.4% and hawkish Fed rate expectations keep rallies capped, while short-term USD pullbacks trigger quick safe-haven rebounds.
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-[var(--foreground)] mb-1">Rupee &amp; Import Parity</div>
+          USD/INR swings directly cushion or amplify domestic MCX gold &amp; silver moves versus COMEX spot prices during thin year-end trade.
+        </div>
+        <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <div class="font-semibold text-[var(--foreground)] mb-1">Silver Volatility</div>
+          Silver remains far more sensitive than gold to liquidation swings — analysts watch $40–$42.4/oz globally and ₹1.50L/kg on MCX as key levels.
+        </div>
+      </div>
+      <p class="mt-3 text-xs text-[var(--muted-foreground)]">
+        Disclaimer: Retail and futures rates shown above are indicative closing snapshots compiled from public media reports as of Dec 26, 2026 — always verify live quotes with your jeweller or exchange before trading.
+      </p>
+    </section>
+
+  </div>
+
+  <script>
+    const DELHI_24K_TREND = [
+      { date: "Dec 19", price: 127630 },
+      { date: "Dec 20", price: 127630 },
+      { date: "Dec 21", price: 127190 },
+      { date: "Dec 22", price: 126040 },
+      { date: "Dec 23", price: 126260 },
+      { date: "Dec 24", price: 127130 },
+      { date: "Dec 25", price: 127410 },
+      { date: "Dec 26", price: 127410 }
+    ];
+
+    const NEWS_ARTICLES = [
+      {
+        id: "hans-dec26-rates",
+        title: "Gold & Silver Rates Steady Across Major Indian Cities Ahead of New Year",
+        date: "2026-12-26",
+        metal: "Gold & Silver",
+        sentiment: "Neutral",
+        region: "India",
+        source: "The Hans India",
+        url: "https://www.thehansindia.com/business/gold-and-silver-rates-stable-today-26-dec-2026-in-delhi-mumbai-check-gold-prices-of-18k-22k-24k-1155970",
+        summary: "Retail 24K gold held steady at ₹1,27,410/10g in Delhi and ₹1,27,260 in Mumbai & Kolkata on Dec 26, while 999 silver stood at ₹1,65,000/kg amid quiet year-end trade."
+      },
+      {
+        id: "et-dec26-jewellers",
+        title: "22K Gold Jewellery Rates Check: Tanishq, Malabar & Joyalukkas",
+        date: "2026-12-26",
+        metal: "Gold",
+        sentiment: "Neutral",
+        region: "India",
+        source: "Economic Times",
+        url: "https://m.economictimes.com/wealth/invest/gold-rate-today-december-26-2026-check-24k-22k-20k-and-18k-gold-jewellery-prices-from-ibja-malabar-gold-diamonds-joyalukkas-kalyan-jewellers-and-tanishq/articleshow/137054515.cms",
+        summary: "As of Dec 26, 2026, Tanishq quoted 22K gold jewellery at ₹11,610/g across major metros, while Malabar Gold & Diamonds and Joyalukkas listed ₹11,665/g (excluding making charges & GST)."
+      },
+      {
+        id: "fxempire-2027-outlook",
+        title: "Gold vs. Silver: Which Precious Metal Will Outperform in 2027?",
+        date: "2026-12-26",
+        metal: "Gold & Silver",
+        sentiment: "Bullish",
+        region: "Global",
+        source: "FXEmpire",
+        url: "https://www.fxempire.com/forecasts/article/gold-vs-silver-which-precious-metal-will-outperform-in-2027-1655346",
+        summary: "Following the Federal Reserve's December 2026 economic projections, analysts compare central-bank demand and defensive gold appeal against silver's higher beta heading into 2027."
+      },
+      {
+        id: "hdfc-mcx-silver-150k",
+        title: "MCX Silver Slides to ₹1.50 Lakh/kg as Hawkish Fed Caps Metals",
+        date: "2026-12-26",
+        metal: "Silver",
+        sentiment: "Bearish",
+        region: "India",
+        source: "HDFC Sky",
+        url: "https://hdfcsky.com/news/silver-drops-0-6percent-on-mcx-to-rs150210-as-hawkish-fed-keeps-metals-under-pressure-zinc-rallies-2-9percent-on-lme",
+        summary: "Silver futures on the Multi Commodity Exchange dipped toward ₹1,50,210/kg as sticky inflation and expectations of tighter US monetary policy weighed on non-yielding precious metals."
+      },
+      {
+        id: "stonex-silver-40",
+        title: "Silver Forecast: Is XAG/USD About to Test the $40 Support Level?",
+        date: "2026-12-25",
+        metal: "Silver",
+        sentiment: "Bearish",
+        region: "Global",
+        source: "StoneX",
+        url: "https://www.stonex.com/en-gb/news-and-analysis/silver-forecast-is-xag-usd-about-to-take-out-the-40-support/",
+        summary: "Technical pressure keeps silver vulnerable near multi-month lows, with traders watching whether the $40/oz floor holds during thin post-Christmas liquidity."
+      },
+      {
+        id: "mitrade-xau-3637",
+        title: "Gold (XAU/USD) Extends Bounce Near $3,637 as US Dollar Eases",
+        date: "2026-12-25",
+        metal: "Gold",
+        sentiment: "Bullish",
+        region: "Global",
+        source: "Mitrade",
+        url: "https://www.mitrade.com/insights/commodity-analysis/gold/gold-rebounds-dollar-eases-fomc-minutes",
+        summary: "Spot gold stabilized around $3,637/oz after rebounding from dips near $3,600 as softer crude oil and a cooling dollar offset hawkish Fed minutes and core PCE at 3.4%."
+      },
+      {
+        id: "mint-ai-bubble-2027",
+        title: "Where Are MCX Gold & Silver Headed in 2027 Amid AI Volatility?",
+        date: "2026-12-25",
+        metal: "Gold & Silver",
+        sentiment: "Neutral",
+        region: "India",
+        source: "Mint",
+        url: "https://www.livemint.com/market/commodities/gold-silver-prices-ai-bubble-burst-where-are-mcx-gold-silver-rates-in-india-headed-in-2027-experts-views-targets-11798180393787.html",
+        summary: "Commodity experts weigh short-term safe-haven upside against macro headwinds and advise watching MCX key ranges for both gold (₹1.25–1.27L) and silver (₹1.50L) entering 2027."
+      },
+      {
+        id: "mint-dec17-rebound",
+        title: "Bullion Rebounds After Steep Pullback, Yet Silver Remains Down ~35.8% From Jan",
+        date: "2026-12-17",
+        metal: "Gold & Silver",
+        sentiment: "Bullish",
+        region: "India",
+        source: "Mint",
+        url: "https://www.livemint.com/market/commodities/gold-silver-outlook-december-2026-bullion-rebounds-as-dollar-rally-stalls-can-precious-metals-end-the-year-in-green-11797506736258.html",
+        summary: "A softer dollar and weaker rupee lifted MCX gold and silver off December lows. Analysts note gold needs to reclaim $3,700–$3,720/oz, while silver faces support near $42.4/oz and $41/oz."
+      }
+    ];
+
+    let state = { metal: "All", sentiment: "All", search: "" };
+
+    function escapeHtml(s) {
+      return String(s || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function formatDate(iso) {
+      const d = new Date(iso + "T00:00:00");
+      if (isNaN(d.getTime())) return iso;
+      return d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+    }
+
+    function renderTrendChart() {
+      const data = DELHI_24K_TREND;
+      const w = 640, h = 190, padL = 62, padR = 20, padT = 20, padB = 34;
+      const minP = Math.min(...data.map(d => d.price)) - 350;
+      const maxP = Math.max(...data.map(d => d.price)) + 350;
+      const span = maxP - minP || 1;
+      const xStep = (w - padL - padR) / (data.length - 1);
+
+      const pts = data.map((d, i) => {
+        const x = padL + i * xStep;
+        const y = padT + (1 - (d.price - minP) / span) * (h - padT - padB);
+        return { ...d, x, y };
+      });
+
+      const linePath = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(" ");
+      const areaPath = `${linePath} L${pts[pts.length - 1].x.toFixed(1)},${h - padB} L${pts[0].x.toFixed(1)},${h - padB} Z`;
+
+      const yTicks = [minP + span * 0.15, minP + span * 0.5, minP + span * 0.85];
+      const gridSvg = yTicks.map(v => {
+        const y = padT + (1 - (v - minP) / span) * (h - padT - padB);
+        return `
+          <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--border)" stroke-dasharray="3 3"/>
+          <text x="${padL - 8}" y="${(y + 4).toFixed(1)}" text-anchor="end" fill="var(--muted-foreground)" font-size="11">₹${Math.round(v / 1000 * 10) / 10}k</text>
+        `;
+      }).join("");
+
+      const xLabels = pts.map((p, i) => `
+        <text x="${p.x.toFixed(1)}" y="${h - 10}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">${p.date}</text>
+      `).join("");
+
+      const dots = pts.map(p => `
+        <g>
+          <circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--warning)" stroke="var(--card)" stroke-width="2">
+            <title>${p.date}: ₹${p.price.toLocaleString("en-IN")} / 10g</title>
+          </circle>
+        </g>
+      `).join("");
+
+      document.getElementById("gold-trend-chart").innerHTML = `
+        <svg viewBox="0 0 ${w} ${h}" class="w-full h-auto min-w-[420px]" role="img" aria-label="Delhi 24K gold 8-day price trend">
+          <defs>
+            <linearGradient id="goldArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--warning)" stop-opacity="0.28"/>
+              <stop offset="100%" stop-color="var(--warning)" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          ${gridSvg}
+          <path d="${areaPath}" fill="url(#goldArea)"/>
+          <path d="${linePath}" fill="none" stroke="var(--warning)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          ${dots}
+          ${xLabels}
+        </svg>
+      `;
+
+      const diff = data[data.length - 1].price - data[0].price;
+      const pct = ((diff / data[0].price) * 100).toFixed(2);
+      const badge = document.getElementById("trend-delta");
+      badge.textContent = `${diff >= 0 ? "+" : "-"}₹${Math.abs(diff).toLocaleString("en-IN")} (${diff >= 0 ? "+" : ""}${pct}%)`;
+      badge.className = `text-xs font-mono font-medium px-2 py-0.5 rounded-full tabular-nums ${diff > 0 ? "sent-bullish" : diff < 0 ? "sent-bearish" : "sent-neutral"}`;
+    }
+
+    function metalBadgeClass(m) {
+      if (m === "Gold") return "tag-gold";
+      if (m === "Silver") return "tag-silver";
+      return "tag-both";
+    }
+    function sentClass(s) {
+      if (s === "Bullish") return "sent-bullish";
+      if (s === "Bearish") return "sent-bearish";
+      return "sent-neutral";
+    }
+
+    function getFilteredNews() {
+      const q = state.search.trim().toLowerCase();
+      return NEWS_ARTICLES.filter(a => {
+        if (state.metal !== "All" && a.metal !== state.metal) return false;
+        if (state.sentiment !== "All" && a.sentiment !== state.sentiment) return false;
+        if (q) {
+          const hay = `${a.title} ${a.summary} ${a.source} ${a.metal} ${a.region}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+    }
+
+    function renderNews() {
+      const list = getFilteredNews();
+      document.getElementById("news-count").textContent = `Showing ${list.length} ${list.length === 1 ? "article" : "articles"}`;
+      const grid = document.getElementById("news-grid");
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="md:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--card)] p-8 text-center text-xs text-[var(--muted-foreground)]">No matching articles found. Try clearing your filters.</div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(a => `
+        <article class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 flex flex-col justify-between gap-3 hover:border-[var(--primary)] transition">
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs">
+              <span class="px-2 py-0.5 rounded-full font-semibold ${metalBadgeClass(a.metal)}">${escapeHtml(a.metal)}</span>
+              <span class="px-2 py-0.5 rounded-full font-medium ${sentClass(a.sentiment)}">${escapeHtml(a.sentiment)}</span>
+              <span class="px-2 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">${escapeHtml(a.region)}</span>
+            </div>
+            <h3 class="text-sm font-bold leading-snug text-[var(--foreground)]">${escapeHtml(a.title)}</h3>
+            <p class="text-xs text-[var(--muted-foreground)] leading-relaxed">${escapeHtml(a.summary)}</p>
+          </div>
+          <div class="pt-2.5 border-t border-[var(--border)] flex items-center justify-between gap-2 text-xs">
+            <span class="text-[var(--muted-foreground)] truncate">${escapeHtml(a.source)} · ${formatDate(a.date)}</span>
+            <a href="${escapeHtml(a.url)}" target="_blank" rel="noopener noreferrer" class="shrink-0 inline-flex items-center gap-1 font-medium text-[var(--link)] hover:underline">
+              Read Article
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </article>
+      `).join("");
+    }
+
+    function exportCSV() {
+      const rows = getFilteredNews();
+      const headers = ["Date", "Metal", "Sentiment", "Region", "Title", "Source", "Summary", "URL"];
+      const csv = [
+        headers.join(","),
+        ...rows.map(r => [r.date, r.metal, r.sentiment, r.region, r.title, r.source, r.summary, r.url]
+          .map(v => `"${String(v).replace(/"/g, '""')}"`).join(","))
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `gold-silver-news-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+    }
+
+    document.querySelectorAll(".metal-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.metal = btn.getAttribute("data-metal");
+        document.querySelectorAll(".metal-pill").forEach(b => {
+          const active = b.getAttribute("data-metal") === state.metal;
+          b.classList.toggle("pill-active", active);
+          b.classList.toggle("bg-transparent", !active);
+        });
+        renderNews();
+      });
+    });
+
+    document.getElementById("news-search").addEventListener("input", e => {
+      state.search = e.target.value;
+      renderNews();
+    });
+    document.getElementById("news-sentiment").addEventListener("change", e => {
+      state.sentiment = e.target.value;
+      renderNews();
+    });
+    document.getElementById("btn-export-news").addEventListener("click", exportCSV);
+
+    renderTrendChart();
+    renderNews();
+  </script>
+</body>
+</html>
