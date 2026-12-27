@@ -113,7 +113,7 @@
       </div>
       <span class="inline-flex items-center gap-1.5 text-[var(--muted-foreground)] whitespace-nowrap">
         <span class="w-1.5 h-1.5 rounded-full bg-[var(--success)]"></span>
-        Updated Dec 27, 2026, 5:05 AM IST
+        Updated Dec 27, 2026, 6:35 AM IST
       </span>
     </nav>
 
@@ -185,7 +185,7 @@
         <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
           <div>
             <h2 class="text-sm font-semibold">Delhi 24K Gold — Last 8 Days (₹ / 10g)</h2>
-            <p class="text-xs text-[var(--muted-foreground)]">Dec 19 – Dec 26, 2026 indicative retail trend (Groww / market close)</p>
+            <p class="text-xs text-[var(--muted-foreground)]">Dec 20 – Dec 27, 2026 indicative retail trend (Groww / weekend reference)</p>
           </div>
           <span id="trend-delta" class="text-xs font-mono font-medium px-2 py-0.5 rounded-full sent-neutral tabular-nums">-₹220 (-0.17%)</span>
         </div>
@@ -195,7 +195,7 @@
       <!-- City & Jeweller Indicative Rates -->
       <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] p-4 min-w-0">
         <h2 class="text-sm font-semibold">Indicative India Rates</h2>
-        <p class="text-xs text-[var(--muted-foreground)] mb-3">Per 10g (Gold) / Per kg (Silver) — Dec 26, 2026</p>
+        <p class="text-xs text-[var(--muted-foreground)] mb-3">Per 10g (Gold) / Per kg (Silver) — Dec 27, 2026</p>
         <div class="overflow-x-auto">
           <table class="w-full text-xs border-collapse">
             <thead>
@@ -295,17 +295,39 @@
 
   <script>
     const DELHI_24K_TREND = [
-      { date: "Dec 19", price: 127630 },
       { date: "Dec 20", price: 127630 },
       { date: "Dec 21", price: 127190 },
       { date: "Dec 22", price: 126040 },
       { date: "Dec 23", price: 126260 },
       { date: "Dec 24", price: 127130 },
       { date: "Dec 25", price: 127410 },
-      { date: "Dec 26", price: 127410 }
+      { date: "Dec 26", price: 127410 },
+      { date: "Dec 27", price: 127410 }
     ];
 
     const NEWS_ARTICLES = [
+      {
+        id: "global-banks-gold-forecast-2027",
+        title: "European & Global Banks Project Gold Rebound Above $4,500–$5,000 in 2027 Outlook",
+        date: "2026-12-26",
+        metal: "Gold",
+        sentiment: "Bullish",
+        region: "Global",
+        source: "DT Next / Market Research",
+        url: "https://www.dtnext.in/news/business/gold-prices-may-rebound-over-20-percent-in-2027-after-sharp-sell-off-experts",
+        summary: "Major European banks and bullion research houses released 2027 market outlooks projecting gold prices to rebound over 20% toward $4,500–$5,000 per ounce. Strategists cited ongoing central bank reserve de-dollarisation, structural physical supply constraints, and expectations of easier global monetary policy following late-2026 consolidation."
+      },
+      {
+        id: "mcx-bullion-technical-setup-dec26",
+        title: "MCX Bullion Technical Pivot: Gold Eyes ₹1,28,000 Resistance While Silver Consolidates Above ₹1,48,000",
+        date: "2026-12-26",
+        metal: "Gold & Silver",
+        sentiment: "Neutral",
+        region: "India",
+        source: "Ten News / Commodity Desk",
+        url: "https://tennews.in/gold-silver-prices-down-on-weekly-basis-amid-fed-rate-hike-fears/",
+        summary: "Domestic commodity analysts highlighted key technical pivots heading into the final trading week of 2026. MCX gold faces immediate resistance at ₹1,28,000 per 10g with strong base support near ₹1,21,000, while silver consolidated above ₹1,48,000 per kg amid steady physical wedding and year-end retail demand."
+      },
       {
         id: "ibja-retail-jewellers-silver-futures-dec26",
         title: "Retail Jewellers Adjust 24K Rates Higher Ahead of New Year as March Silver Futures Settle at ₹1,50,210/kg",
